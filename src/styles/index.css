@@ -174,7 +174,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .hero__glow { position: absolute; inset: 8% 6%; border-radius: 50%; background: radial-gradient(circle, rgba(255,253,247,.85), rgba(255,227,138,0) 65%); filter: blur(10px); }
 .hero__jar { position: absolute; left: 22%; bottom: 4%; width: 46%; filter: drop-shadow(0 40px 40px rgba(120, 60, 0, .35)); }
 .hero__dipper { position: absolute; right: 2%; bottom: 14%; width: 36%; transform: rotate(-28deg); filter: drop-shadow(0 25px 25px rgba(120,60,0,.3)); }
-.hero__bee { position: absolute; left: 0; top: 0; width: 46%; aspect-ratio: 1; pointer-events: auto; z-index: 3; }
+.hero__bee { position: absolute; left: 0; top: 0; width: 56%; aspect-ratio: 1; pointer-events: auto; z-index: 3; }
 .hero__bee-orbit { position: absolute; inset: 0; will-change: transform; }
 .hero__jar, .hero__dipper { z-index: 2; }
 .hero__bee-orbit > div { position: absolute; inset: 0; } /* BeeCanvas host must have a real height, else canvas collapses to 1px */
@@ -472,7 +472,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @media (max-width: 1024px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand, .footer__news { grid-column: 1 / -1; } }
 
 /* ---------- Bee guide & svg bee ---------- */
-.bee-guide { position: fixed; z-index: 95; top: 0; left: 0; width: 160px; pointer-events: none; }
+.bee-guide { position: fixed; z-index: 95; top: 0; left: 0; width: 220px; pointer-events: none; }
 .wing { transform-box: fill-box; transform-origin: 50% 100%; animation: flap .09s ease-in-out infinite alternate; }
 .wing--r { animation-delay: .045s; }
 @keyframes flap { from { transform: scaleY(1) rotate(0deg); } to { transform: scaleY(.35) rotate(-8deg); } }
