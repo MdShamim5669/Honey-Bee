@@ -24,3 +24,7 @@ Result: SUCCESS — 40.1 MB → 3.09 MB, ~240k tris (was 2.7M). three.js needs M
 ### 6. Install + build (session #11)
 $ npm install && npm run build
 Result: SUCCESS — build passes
+
+### 7. Session #17 install + build + cart check
+$ npm install && npm run build ; npx vite preview --port 4173 & ; CHROME=$(command -v chromium) node scripts/cartcheck.mjs
+Result: SUCCESS — build OK; cart add/drawer/qty/remove/localStorage OK, no page errors (first run waited only 1.2s → drawer not yet open; fixed wait to 3s)

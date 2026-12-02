@@ -1,0 +1,21 @@
+// Cart runtime check: add item, drawer opens, qty +, localStorage persisted, remove.
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ executablePath: process.env.CHROME });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = []; page.on('pageerror', e => errs.push(e.message));
+await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
+await page.waitForTimeout(2500);
+const btn = page.locator('.pcard__add').first();
+await btn.evaluate(b => b.click());
+await page.waitForTimeout(3000);
+const r = {};
+r.drawerOpen = await page.locator('.drawer.is-open').count();
+r.items = await page.evaluate(() => Object.keys(localStorage).map(k => k + '=' + localStorage.getItem(k).slice(0, 120)));
+await page.locator('.drawer [aria-label^="Increase"]').first().evaluate(b => b.click());
+await page.waitForTimeout(300);
+r.afterInc = await page.evaluate(() => Object.values(localStorage).join('').match(/"qty":\d+/g));
+await page.locator('.drawer [aria-label^="Remove"]').first().evaluate(b => b.click());
+await page.waitForTimeout(300);
+r.afterRemove = await page.evaluate(() => Object.values(localStorage).join('').slice(0, 80));
+console.log(JSON.stringify(r), errs.length ? errs : 'NO PAGE ERRORS');
+await page.close(); await browser.close(); process.exit(0);

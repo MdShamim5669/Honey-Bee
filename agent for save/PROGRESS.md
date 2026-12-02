@@ -2,9 +2,9 @@
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 8 → 8.3 verify fix screenshots, 8.4 README, 8.5 final QA
-- Last action: Session #12 pushed fix(8.2) (smaller hero bee, cart drawer shadow hidden when closed). Session #13 re-running build + check.
-- NEXT ACTION: `npm install && npm run build`, then `npx vite preview --port 4173 &` + `node scripts/check.mjs` (screenshots → output/preview/). Then write README.md.
+- Current: Step 8 → 8.5 final QA (reduced-motion + mobile check)
+- Last action: Session #17: build passes; cart verified via scripts/cartcheck.mjs (drawer opens ~1s after fly animation, qty+/remove/localStorage OK, no page errors); README.md written.
+- NEXT ACTION: run scripts/domcheck.mjs (needs `npx vite preview --port 4173` + CHROME=$(command -v chromium)) for final console-error check; then tick Definition of Done and mark DONE.
 - Project runs?: BUILD YES (session #11)
 - Last updated: 2026-12-02 23:50 (Asia/Dhaka) by Session #17
 
@@ -199,13 +199,13 @@ golden, and alive. =============================================================
 ```
 
 ## Definition of Done
-- [ ] `npm run build` passes with no errors
+- [x] `npm run build` passes with no errors
 - [ ] All 12 sections + preloader + navbar present; every nav link scrolls to its section
 - [ ] 3D honey bee (from the GLB) rendered in the hero, optimized for web
-- [ ] Working cart (add/remove/qty, localStorage) + cart drawer
+- [x] Working cart (add/remove/qty, localStorage) + cart drawer
 - [ ] Responsive (mobile/tablet/desktop) + prefers-reduced-motion
-- [ ] Screenshots in output/preview/
-- [ ] README explains install/dev/build/deploy
+- [x] Screenshots in output/preview/
+- [x] README explains install/dev/build/deploy
 
 ## Plan
 - [x] Step 0: Repo setup, scripts, plan
