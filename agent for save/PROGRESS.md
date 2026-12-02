@@ -3,8 +3,8 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 9 (NEW, session #19) → PERFORMANCE pass (user: "website is too slow, pages take a lot of time loading, make it faster")
-- Last action: 9.5 done: public/images 2.3MB→912KB (commit 7ba0368, originals archive/images-before-perf), Gallery img lazy.
-- NEXT ACTION: 9.2 re-optimize GLB to public/models/bee.glb with 512px textures (COMMANDS #10).
+- Last action: 9.2 done: public/models/bee.glb 3.09 MB → 1.62 MB.
+- NEXT ACTION: 9.6 npm run build, check chunk sizes, verify bee still renders (scripts/domcheck.mjs).
 - Project runs?: YES (session #18)
 - Last updated: 2026-12-03 00:10 (Asia/Dhaka) by Session #21
 
@@ -219,7 +219,7 @@ golden, and alive. =============================================================
 - [x] Step 8: Build, test, screenshots, README, final QA
 - [ ] Step 9: Performance pass (user request session #19)
   - [x] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
-  - [ ] 9.2 Re-optimize GLB (fewer tris, 512px textures)
+  - [x] 9.2 Re-optimize GLB (fewer tris, 512px textures) → 1.62 MB
   - [x] 9.3 Non-blocking Google Fonts; shorter preloader
   - [x] 9.4 Static grain (no full-screen animated repaint), drop extra backdrop-filters
   - [x] 9.5 Recompress/resize images; lazy+async decode on all below-fold imgs
