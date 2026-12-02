@@ -10,9 +10,8 @@ export default defineConfig({
     // perf(9.6): split stable vendor code so it downloads in parallel and caches across deploys.
     rollupOptions: { output: { manualChunks(id) {
       if (!id.includes('node_modules') || id.includes('three')) return
-      if (id.includes('react')) return 'react'
+      if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react'
       if (id.includes('gsap') || id.includes('lenis')) return 'anim'
-      if (id.includes('swiper')) return 'swiper'
     } } },
   },
 })

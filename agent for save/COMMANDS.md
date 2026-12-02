@@ -39,3 +39,9 @@ Result: images were already recompressed by the previous session's auto-push (co
 ### 10. Re-optimize GLB (9.2)
 $ (cd /tmp/gt && npm i @gltf-transform/cli) ; gltf-transform optimize "assets/honey_bee (1).glb" /tmp/bee.glb --texture-compress webp --texture-size 512 --compress meshopt --simplify-ratio 0.02 --simplify-error 0.004
 Result: SUCCESS (session #21) — 3.09 MB → 1.62 MB (105k tris, 512px webp textures). Stronger simplify (ratio 0.01 / lock-border off) only reached ~1.46 MB with visible-risk, so kept 1.62 MB version.
+
+### S22. Session #22 (step 9.6)
+$ npm install && npm run build  -> SUCCESS (before: react chunk 309KB raw incl. lucide, swiper preloaded)
+$ edit Reviews.jsx -> lazy ReviewsSlider.jsx; vite.config.js react regex; npm run build -> SUCCESS (react 218KB, swiper lazy)
+$ npx vite preview --port 4173; CHROME=$(which chromium) node scripts/domcheck.mjs -> bee canvas OK desktop+mobile, all sections present
+$ CHROME=$(which chromium) node scripts/swcheck.mjs -> DCL 126ms, 5 slides after scrolling to #reviews

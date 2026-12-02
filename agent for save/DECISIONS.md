@@ -22,3 +22,7 @@ Why: Session #2 was stopped by a usage policy while generating AI photos; avoid 
 ### 5. Auto-push loop (session #8)
 Decision: skip the background autopush loop; push manually after each file batch.
 Why: several sessions were stopped by usage policy around long-running/background commands; manual pushes are cheaper.
+
+### Perf 9.6: lazy Swiper
+Decision: load the Reviews Swiper slider via React.lazy + IntersectionObserver (800px margin); header/press marquee stay eager so reveals and anchors keep working.
+Why: removes ~30 KB gz JS + 2 KB CSS from first load. Revisit if: slider must be visible without JS.
