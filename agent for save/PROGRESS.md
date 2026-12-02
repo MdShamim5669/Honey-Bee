@@ -1,12 +1,12 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: DONE
-- Current: Step 8 complete — all Definition of Done items checked
-- Last action: Session #18: build OK; scripts/domcheck.mjs (desktop+mobile: bee canvas rendered, all sections + nav targets exist, 1 H1, no console errors — only swiftshader GPU warnings); scripts/rmcheck.mjs (reduced-motion 390px, tablet 820px, 360px: no horizontal overflow, all section headings visible after scroll, no page errors).
-- NEXT ACTION: none required. Ideas for later: Lighthouse audit on a real deploy, code-split three.js chunk (index js ~557 kB).
-- Project runs?: YES — `npm run build` + `npx vite preview` (session #18)
-- Last updated: 2026-12-02 23:59 (Asia/Dhaka) by Session #18
+- Overall: IN PROGRESS
+- Current: Step 9 (NEW, session #19) → PERFORMANCE pass (user: "website is too slow, pages take a lot of time loading, make it faster")
+- Last action: Session #19 resumed, npm install done.
+- NEXT ACTION: see Plan → Step 9 micro-tasks.
+- Project runs?: YES (session #18)
+- Last updated: 2026-12-03 00:05 (Asia/Dhaka) by Session #19
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -217,6 +217,13 @@ golden, and alive. =============================================================
 - [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
+- [ ] Step 9: Performance pass (user request session #19)
+  - [ ] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
+  - [ ] 9.2 Re-optimize GLB (fewer tris, 512px textures)
+  - [ ] 9.3 Non-blocking Google Fonts; shorter preloader
+  - [ ] 9.4 Static grain (no full-screen animated repaint), drop extra backdrop-filters
+  - [ ] 9.5 Recompress/resize images; lazy+async decode on all below-fold imgs
+  - [ ] 9.6 Vendor chunk split; build + measure; screenshots
 
 ## Done so far (details)
 - Step 0: created .gitignore, agent for save/* files and scripts.
@@ -234,6 +241,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #19: user said site is too slow; started Step 9 performance pass.
 - Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
 - Session #2: started 2026-12-02 21:35, resuming at Step 1. Step 1 done; stopped (usage policy) while generating AI photos in Step 2.
 - Session #3: started 2026-12-02 21:40, resuming at Step 2. Decided NOT to use AI image generation (see DECISIONS #4). Step 2 done; stopped by usage policy while writing stylesheet (not pushed).
