@@ -2,9 +2,9 @@
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 1/8 → 1.1 scaffold Vite+React+Tailwind (package.json, npm install)
-- Last action: deps installed, public/models/bee.glb optimized (3 MB)
-- NEXT ACTION: Step 2 — generate AI images into public/images (webp), then Step 3 core files
+- Current: Step 3/8 → core files (src/main.jsx, src/styles/index.css, hooks, Preloader, Cursor, Navbar)
+- Last action: Session #4 resumed; images + content.js already in repo
+- NEXT ACTION: write src/styles/index.css, src/main.jsx, src/App.jsx and components (see Plan Step 3+)
 - Project runs?: NOT YET (no code)
 - Last updated: 2026-12-02 21:40 (Asia/Dhaka) by Session #1
 
@@ -210,7 +210,7 @@ golden, and alive. =============================================================
 ## Plan
 - [x] Step 0: Repo setup, scripts, plan
 - [x] Step 1: Scaffold Vite + React + Tailwind + GSAP + Lenis + three; optimize GLB → public/models/bee.glb
-- [ ] Step 2: Images (AI-generated, webp) into public/images
+- [x] Step 2: Images (Wikimedia Commons, webp) into public/images + CREDITS.md; src/data/content.js + index.html (SEO/JSON-LD) written
 - [ ] Step 3: Core: styles/design tokens, Lenis+ScrollTrigger hook, Preloader, Cursor, Navbar (+mega dropdown, mobile menu, progress bar)
 - [ ] Step 4: Hero (3D bee canvas + jar + parallax + drip) and About (cards, counters, reveal)
 - [ ] Step 5: Pollinating (pinned, motion path, pollen), Products (filters, cards, tilt, cart, drawer)
@@ -235,4 +235,5 @@ npm run build    # production build
 ## Session History
 - Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
 - Session #2: started 2026-12-02 21:35, resuming at Step 1. Step 1 done; stopped (usage policy) while generating AI photos in Step 2.
-- Session #3: started 2026-12-02 21:40, resuming at Step 2. Decided NOT to use AI image generation (see DECISIONS #4).
+- Session #3: started 2026-12-02 21:40, resuming at Step 2. Decided NOT to use AI image generation (see DECISIONS #4). Step 2 done; stopped by usage policy while writing stylesheet (not pushed).
+- Session #4: started 2026-12-02 21:45, resuming at Step 3.
