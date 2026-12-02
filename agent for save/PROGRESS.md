@@ -250,3 +250,4 @@ npm run build    # production build
 - Session #15: started 2026-12-02 23:45, resuming at Step 8.3 (desktop hero bee check; BeeCanvas.jsx).
 - Session #16: started 2026-12-02 23:50, resuming at Step 8.3 (desktop hero bee check). Strategy: verify via DOM/canvas pixel checks, avoid viewing screenshots.
 - Session #17: started 2026-12-02 23:50, resuming at 8.3 (#16 verified bee canvas via pixel count; was rerunning cart check in scripts/domcheck.mjs).
+- Session #18: started 2026-12-02 23:55, resuming at 8.5 (final domcheck + reduced-motion/mobile QA).
