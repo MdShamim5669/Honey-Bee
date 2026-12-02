@@ -60,7 +60,7 @@ export default function Gallery() {
           <button className="icon-btn lb-close" onClick={() => setOpen(-1)} aria-label="Close"><X /></button>
           <button className="icon-btn lb-prev" onClick={() => go(-1)} aria-label="Previous image"><ChevronLeft /></button>
           <figure style={{ margin: 0 }}>
-            <img src={item.src} alt={item.cap} width={item.w} height={item.h} />
+            <img src={item.src} alt={item.cap} width={item.w} height={item.h} loading="lazy" decoding="async" />
             <figcaption>{item.cap} · {open + 1}/{n}</figcaption>
           </figure>
           <button className="icon-btn lb-next" onClick={() => go(1)} aria-label="Next image"><ChevronRight /></button>

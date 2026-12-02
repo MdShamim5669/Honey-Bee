@@ -32,3 +32,9 @@ Result: SUCCESS — build OK; cart add/drawer/qty/remove/localStorage OK, no pag
 ### 8. Session #18 final QA
 $ npm install && npm run build ; npx vite preview --port 4173 & ; CHROME=$(command -v chromium) node scripts/domcheck.mjs ; node scripts/rmcheck.mjs
 Result: SUCCESS — build OK; no console/page errors; no mobile overflow; reduced-motion OK; screenshots in output/preview/
+
+### 9. Session #20 resize images (9.5)
+Result: images were already recompressed by the previous session's auto-push (commit 7ba0368): public/images 2.3 MB → 912 KB, originals in archive/images-before-perf/. My duplicate resize was discarded (rebase conflict on binaries; kept origin's smaller files).
+
+### 10. Re-optimize GLB (9.2)
+$ (cd /tmp/gt && npm i @gltf-transform/cli) ; gltf-transform optimize "assets/honey_bee (1).glb" /tmp/bee.glb --texture-compress webp --texture-size 512 --compress meshopt --simplify-ratio 0.02 --simplify-error 0.004

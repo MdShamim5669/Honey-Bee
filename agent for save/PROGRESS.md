@@ -3,8 +3,8 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 9 (NEW, session #19) → PERFORMANCE pass (user: "website is too slow, pages take a lot of time loading, make it faster")
-- Last action: Session #20 resumed; verified 9.1, 9.3, 9.4, 9.6(chunks) done in commit b7d0c33; build OK.
-- NEXT ACTION: 9.5 resize images in public/images (max 1280px, q72), Gallery.jsx img lazy; then 9.2 GLB 512px textures.
+- Last action: 9.5 done: public/images 2.3MB→912KB (commit 7ba0368, originals archive/images-before-perf), Gallery img lazy.
+- NEXT ACTION: 9.2 re-optimize GLB to public/models/bee.glb with 512px textures (COMMANDS #10).
 - Project runs?: YES (session #18)
 - Last updated: 2026-12-03 00:10 (Asia/Dhaka) by Session #20
 
@@ -222,13 +222,14 @@ golden, and alive. =============================================================
   - [ ] 9.2 Re-optimize GLB (fewer tris, 512px textures)
   - [x] 9.3 Non-blocking Google Fonts; shorter preloader
   - [x] 9.4 Static grain (no full-screen animated repaint), drop extra backdrop-filters
-  - [ ] 9.5 Recompress/resize images; lazy+async decode on all below-fold imgs
+  - [x] 9.5 Recompress/resize images; lazy+async decode on all below-fold imgs
   - [ ] 9.6 Vendor chunk split; build + measure; screenshots
 
 ## Done so far (details)
 - Step 0: created .gitignore, agent for save/* files and scripts.
 
 ## Problems / Notes
+- Session #20: rebase conflict on public/images/*.webp because previous session's autopush (other computer) pushed 7ba0368 after it was stopped. Resolved by keeping origin's (smaller) images. If old autopush keeps pushing, pull before working.
 - Many sessions were stopped by usage policy; keep tool outputs short.
 - Closed cart drawer sits off-canvas (translateX) — reported as 'wide' by rmcheck but no page overflow (scrollWidth == clientWidth).
 
