@@ -6,7 +6,7 @@
 - Last action: 9.5 done: public/images 2.3MB→912KB (commit 7ba0368, originals archive/images-before-perf), Gallery img lazy.
 - NEXT ACTION: 9.2 re-optimize GLB to public/models/bee.glb with 512px textures (COMMANDS #10).
 - Project runs?: YES (session #18)
-- Last updated: 2026-12-03 00:10 (Asia/Dhaka) by Session #20
+- Last updated: 2026-12-03 00:10 (Asia/Dhaka) by Session #21
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -242,6 +242,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #21: resumed at 9.2 (GLB re-optimize). Previous session stopped by usage policy while inspecting model size.
 - Session #20: resumed at 9.5 (9.1,9.3,9.4 verified done).
 - Session #19: user said site is too slow; started Step 9 performance pass.
 - Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
