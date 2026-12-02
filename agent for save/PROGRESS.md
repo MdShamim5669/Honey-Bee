@@ -1,12 +1,12 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: IN PROGRESS
-- Current: Step 8 → 8.5 final QA (reduced-motion + mobile check)
-- Last action: Session #17: build passes; cart verified via scripts/cartcheck.mjs (drawer opens ~1s after fly animation, qty+/remove/localStorage OK, no page errors); README.md written.
-- NEXT ACTION: run scripts/domcheck.mjs (needs `npx vite preview --port 4173` + CHROME=$(command -v chromium)) for final console-error check; then tick Definition of Done and mark DONE.
-- Project runs?: BUILD YES (session #11)
-- Last updated: 2026-12-02 23:50 (Asia/Dhaka) by Session #17
+- Overall: DONE
+- Current: Step 8 complete — all Definition of Done items checked
+- Last action: Session #18: build OK; scripts/domcheck.mjs (desktop+mobile: bee canvas rendered, all sections + nav targets exist, 1 H1, no console errors — only swiftshader GPU warnings); scripts/rmcheck.mjs (reduced-motion 390px, tablet 820px, 360px: no horizontal overflow, all section headings visible after scroll, no page errors).
+- NEXT ACTION: none required. Ideas for later: Lighthouse audit on a real deploy, code-split three.js chunk (index js ~557 kB).
+- Project runs?: YES — `npm run build` + `npx vite preview` (session #18)
+- Last updated: 2026-12-02 23:59 (Asia/Dhaka) by Session #18
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -200,10 +200,10 @@ golden, and alive. =============================================================
 
 ## Definition of Done
 - [x] `npm run build` passes with no errors
-- [ ] All 12 sections + preloader + navbar present; every nav link scrolls to its section
-- [ ] 3D honey bee (from the GLB) rendered in the hero, optimized for web
+- [x] All 12 sections + preloader + navbar present; every nav link scrolls to its section
+- [x] 3D honey bee (from the GLB) rendered in the hero, optimized for web
 - [x] Working cart (add/remove/qty, localStorage) + cart drawer
-- [ ] Responsive (mobile/tablet/desktop) + prefers-reduced-motion
+- [x] Responsive (mobile/tablet/desktop) + prefers-reduced-motion
 - [x] Screenshots in output/preview/
 - [x] README explains install/dev/build/deploy
 
@@ -216,13 +216,14 @@ golden, and alive. =============================================================
 - [x] Step 5: Pollinating (pinned, motion path, pollen), Products (filters, cards, tilt, cart, drawer)
 - [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
-- [ ] Step 8: Build, test, screenshots, README, final QA
+- [x] Step 8: Build, test, screenshots, README, final QA
 
 ## Done so far (details)
 - Step 0: created .gitignore, agent for save/* files and scripts.
 
 ## Problems / Notes
-- (none yet)
+- Many sessions were stopped by usage policy; keep tool outputs short.
+- Closed cart drawer sits off-canvas (translateX) — reported as 'wide' by rmcheck but no page overflow (scrollWidth == clientWidth).
 
 ## Environment setup (run these on a fresh computer)
 cd project && npm install
@@ -251,3 +252,7 @@ npm run build    # production build
 - Session #16: started 2026-12-02 23:50, resuming at Step 8.3 (desktop hero bee check). Strategy: verify via DOM/canvas pixel checks, avoid viewing screenshots.
 - Session #17: started 2026-12-02 23:50, resuming at 8.3 (#16 verified bee canvas via pixel count; was rerunning cart check in scripts/domcheck.mjs).
 - Session #18: started 2026-12-02 23:55, resuming at 8.5 (final domcheck + reduced-motion/mobile QA).
+
+## How to use the result
+- `npm install && npm run dev` (dev) / `npm run build` → dist/ (deploy dist/ to Vercel/Netlify). See README.md.
+- Session #18: final QA done, Overall = DONE.

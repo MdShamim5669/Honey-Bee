@@ -28,3 +28,7 @@ Result: SUCCESS — build passes
 ### 7. Session #17 install + build + cart check
 $ npm install && npm run build ; npx vite preview --port 4173 & ; CHROME=$(command -v chromium) node scripts/cartcheck.mjs
 Result: SUCCESS — build OK; cart add/drawer/qty/remove/localStorage OK, no page errors (first run waited only 1.2s → drawer not yet open; fixed wait to 3s)
+
+### 8. Session #18 final QA
+$ npm install && npm run build ; npx vite preview --port 4173 & ; CHROME=$(command -v chromium) node scripts/domcheck.mjs ; node scripts/rmcheck.mjs
+Result: SUCCESS — build OK; no console/page errors; no mobile overflow; reduced-motion OK; screenshots in output/preview/
