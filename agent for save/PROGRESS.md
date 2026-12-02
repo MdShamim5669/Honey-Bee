@@ -6,7 +6,7 @@
 - Last action: Session #5 resumed. Done: styles/index.css, main.jsx, utils/anim.js, context/CartContext.jsx, components/Decor.jsx
 - NEXT ACTION: write src/App.jsx + components (Preloader, Cursor, Navbar, Hero, BeeCanvas, About, ...). Class names must match src/styles/index.css
 - Project runs?: NOT YET (no code)
-- Last updated: 2026-12-02 22:30 (Asia/Dhaka) by Session #5
+- Last updated: 2026-12-02 22:30 (Asia/Dhaka) by Session #6
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -237,4 +237,5 @@ npm run build    # production build
 - Session #2: started 2026-12-02 21:35, resuming at Step 1. Step 1 done; stopped (usage policy) while generating AI photos in Step 2.
 - Session #3: started 2026-12-02 21:40, resuming at Step 2. Decided NOT to use AI image generation (see DECISIONS #4). Step 2 done; stopped by usage policy while writing stylesheet (not pushed).
 - Session #4: started 2026-12-02 21:45, resuming at Step 3. Wrote index.css, main.jsx, anim.js, CartContext, Decor.jsx; stopped (usage policy).
-- Session #5: started 2026-12-02 22:30, resuming at Step 3 (App.jsx + components).
+- Session #5: started 2026-12-02 22:30, resuming at Step 3 (App.jsx + components). Stopped (usage policy) before writing components.
+- Session #6: started 2026-12-02 22:35, resuming at Step 3 (App.jsx + components).
