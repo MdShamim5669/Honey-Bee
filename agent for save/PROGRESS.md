@@ -2,11 +2,11 @@
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 6-7 → remaining section components
-- Last action: Session #10: wrote Benefits, Gallery, Reviews, Recipes, Newsletter. Already existing: Navbar, CartDrawer, BeeCanvas, Hero, About, Pollinating, Products, Process, Preloader, Cursor, BeeGuide.
-- NEXT ACTION: write Contact, Footer (src/components/), class names from src/styles/index.css lines 365-470. Then `npm install && npm run build`, fix errors.
-- Project runs?: NOT YET (components missing)
-- Last updated: 2026-12-02 23:20 (Asia/Dhaka) by Session #10
+- Current: Step 8 → build + runtime test + README
+- Last action: Session #11: all components exist (Contact/Footer/Social pushed by #10). `npm install && npm run build` PASSES (vite 8, ~1.2s).
+- NEXT ACTION: runtime check with playwright (scripts/check.mjs: vite preview, collect console errors, screenshots → output/preview/), fix errors, then README + final QA.
+- Project runs?: BUILD YES (session #11)
+- Last updated: 2026-12-02 23:30 (Asia/Dhaka) by Session #11
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -211,11 +211,11 @@ golden, and alive. =============================================================
 - [x] Step 0: Repo setup, scripts, plan
 - [x] Step 1: Scaffold Vite + React + Tailwind + GSAP + Lenis + three; optimize GLB → public/models/bee.glb
 - [x] Step 2: Images (Wikimedia Commons, webp) into public/images + CREDITS.md; src/data/content.js + index.html (SEO/JSON-LD) written
-- [ ] Step 3: Core: styles/design tokens, Lenis+ScrollTrigger hook, Preloader, Cursor, Navbar (+mega dropdown, mobile menu, progress bar)
-- [ ] Step 4: Hero (3D bee canvas + jar + parallax + drip) and About (cards, counters, reveal)
-- [ ] Step 5: Pollinating (pinned, motion path, pollen), Products (filters, cards, tilt, cart, drawer)
-- [ ] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
-- [ ] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
+- [x] Step 3: Core: styles/design tokens, Lenis+ScrollTrigger hook, Preloader, Cursor, Navbar (+mega dropdown, mobile menu, progress bar)
+- [x] Step 4: Hero (3D bee canvas + jar + parallax + drip) and About (cards, counters, reveal)
+- [x] Step 5: Pollinating (pinned, motion path, pollen), Products (filters, cards, tilt, cart, drawer)
+- [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
+- [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [ ] Step 8: Build, test, screenshots, README, final QA
 
 ## Done so far (details)
@@ -243,3 +243,4 @@ npm run build    # production build
 - Session #8: started 2026-12-02 22:45, resuming at Step 3 (remaining components). Autopush loop NOT started (see DECISIONS #5); manual pushes only.
 - Session #9: started 2026-12-02 22:50, resuming at Step 3 (remaining components). Strategy: write ONE component per tool call + push, to avoid long outputs.
 - Session #10: started 2026-12-02 23:15, resuming at Benefits/Gallery (sessions #9 pushed Navbar..Process).
+- Session #11: started 2026-12-02 23:28, resuming at Step 8 (build passes).
