@@ -247,3 +247,4 @@ npm run build    # production build
 - Session #12: started 2026-12-02 23:32, resuming at Step 8 (after runtime check; #11 was fixing bee size + cart drawer shadow, not pushed).
 - Session #13: started 2026-12-02 23:35, resuming at Step 8.3 (fix 8.2 was pushed by #12).
 - Session #14: started 2026-12-02 23:40, resuming at Step 8.3 (#13 found desktop hero missing bee; checking BeeCanvas).
+- Session #15: started 2026-12-02 23:45, resuming at Step 8.3 (desktop hero bee check; BeeCanvas.jsx).
