@@ -3,10 +3,10 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 3/8 → core files (src/main.jsx, src/styles/index.css, hooks, Preloader, Cursor, Navbar)
-- Last action: Session #4 resumed; images + content.js already in repo
-- NEXT ACTION: write src/styles/index.css, src/main.jsx, src/App.jsx and components (see Plan Step 3+)
+- Last action: Session #5 resumed. Done: styles/index.css, main.jsx, utils/anim.js, context/CartContext.jsx, components/Decor.jsx
+- NEXT ACTION: write src/App.jsx + components (Preloader, Cursor, Navbar, Hero, BeeCanvas, About, ...). Class names must match src/styles/index.css
 - Project runs?: NOT YET (no code)
-- Last updated: 2026-12-02 21:40 (Asia/Dhaka) by Session #1
+- Last updated: 2026-12-02 22:30 (Asia/Dhaka) by Session #5
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -236,4 +236,5 @@ npm run build    # production build
 - Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
 - Session #2: started 2026-12-02 21:35, resuming at Step 1. Step 1 done; stopped (usage policy) while generating AI photos in Step 2.
 - Session #3: started 2026-12-02 21:40, resuming at Step 2. Decided NOT to use AI image generation (see DECISIONS #4). Step 2 done; stopped by usage policy while writing stylesheet (not pushed).
-- Session #4: started 2026-12-02 21:45, resuming at Step 3.
+- Session #4: started 2026-12-02 21:45, resuming at Step 3. Wrote index.css, main.jsx, anim.js, CartContext, Decor.jsx; stopped (usage policy).
+- Session #5: started 2026-12-02 22:30, resuming at Step 3 (App.jsx + components).
