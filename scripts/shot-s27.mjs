@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({executablePath:'/usr/local/bin/chromium',args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const p = await b.newPage({viewport:{width:1440,height:900}});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:4173/',{waitUntil:'load'}); await p.waitForTimeout(6000);
+await p.screenshot({path:'output/preview/s27-hero-a.png'}); await p.waitForTimeout(1500);
+await p.screenshot({path:'output/preview/s27-hero-b.png'});
+await p.mouse.wheel(0,2500); await p.waitForTimeout(2500);
+await p.screenshot({path:'output/preview/s27-guide.png'});
+console.log('errors',errs); await b.close(); process.exit(0);
