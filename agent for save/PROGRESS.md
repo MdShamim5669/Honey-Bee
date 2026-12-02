@@ -1,10 +1,10 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: DONE (Step 9 performance pass complete)
+- Overall: IN PROGRESS (Step 10 bee upgrades, session #23)
 - Current: Step 9 done (all micro-tasks 9.1-9.6 complete)
 - Last action: 9.6 Reviews Swiper split into lazy src/components/ReviewsSlider.jsx (IntersectionObserver, 800px margin); vite.config.js react chunk regex fixed (lucide no longer in react chunk). Initial JS ~186 KB gz -> ~154 KB gz; swiper CSS off critical path.
-- NEXT ACTION: None required. Optional ideas: lazy-load more below-fold sections; self-host fonts; AVIF images.
+- NEXT ACTION: Step 10 (see Plan): bigger guide bee, hero bee wing flap + orbit around jar.
 - Project runs?: YES — npm run build + scripts/domcheck.mjs + scripts/swcheck.mjs pass (session #22)
 - Last updated: 2026-12-03 00:25 (Asia/Dhaka) by Session #22
 
@@ -217,6 +217,11 @@ golden, and alive. =============================================================
 - [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
+- [ ] Step 10: Bee upgrades (user request session #23)
+  - [ ] 10.1 Guide bee bigger (46px -> ~88px) ← IN PROGRESS
+  - [ ] 10.2 Hero 3D bee wing flap (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
+  - [ ] 10.3 Hero bee orbits the jar (elliptical path, passes in front/behind via scale+z-index)
+  - [ ] 10.4 Build + screenshot verify
 - [x] Step 9: Performance pass (user request session #19)
   - [x] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
   - [x] 9.2 Re-optimize GLB (fewer tris, 512px textures) → 1.62 MB
@@ -242,6 +247,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #23: resumed after DONE. New user request (chat): (a) make the scroll-following guide bee (src/components/BeeGuide.jsx, .bee-guide CSS) bigger; (b) hero 3D bee must flap its wings and fly in orbit around the honey jar. Plan: Step 10 (10.1 bigger guide bee, 10.2 wing flap via vertex shader on GLB, 10.3 orbit path around jar, 10.4 build+verify).
 - Session #22: resumed at 9.6; 9.6 done, Step 9 DONE. User repeated: site too slow, make all pages load faster.
 - Session #21: resumed at 9.2 (GLB re-optimize). Previous session stopped by usage policy while inspecting model size.
 - Session #20: resumed at 9.5 (9.1,9.3,9.4 verified done).
