@@ -175,6 +175,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .hero__jar { position: absolute; left: 22%; bottom: 4%; width: 46%; filter: drop-shadow(0 40px 40px rgba(120, 60, 0, .35)); }
 .hero__dipper { position: absolute; right: 2%; bottom: 14%; width: 36%; transform: rotate(-28deg); filter: drop-shadow(0 25px 25px rgba(120,60,0,.3)); }
 .hero__bee { position: absolute; right: -6%; top: -8%; width: 62%; aspect-ratio: 1; pointer-events: auto; }
+.hero__bee > div { position: absolute; inset: 0; } /* BeeCanvas host must have a real height, else canvas collapses to 1px */
 .hero__bee canvas { width: 100% !important; height: 100% !important; }
 .hex { position: absolute; z-index: 1; pointer-events: auto; transition: rotate 1.6s var(--ease); }
 .hex:hover { rotate: 60deg; }
