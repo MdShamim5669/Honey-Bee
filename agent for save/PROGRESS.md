@@ -218,8 +218,8 @@ golden, and alive. =============================================================
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
 - [ ] Step 10: Bee upgrades (user request session #23)
-  - [ ] 10.1 Guide bee bigger (46px -> ~88px) ← IN PROGRESS
-  - [ ] 10.2 Hero 3D bee wing flap (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
+  - [x] 10.1 Guide bee bigger (46px -> 88px; BeeGuide x range w-100)
+  - [ ] 10.2 Hero 3D bee wing flap ← IN PROGRESS (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
   - [ ] 10.3 Hero bee orbits the jar (elliptical path, passes in front/behind via scale+z-index)
   - [ ] 10.4 Build + screenshot verify
 - [x] Step 9: Performance pass (user request session #19)
@@ -247,6 +247,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #24: resumed at 10.1 (session #23 stopped by usage policy while writing BeeCanvas wing flap + orbit; nothing pushed). 10.1 done.
 - Session #23: resumed after DONE. New user request (chat): (a) make the scroll-following guide bee (src/components/BeeGuide.jsx, .bee-guide CSS) bigger; (b) hero 3D bee must flap its wings and fly in orbit around the honey jar. Plan: Step 10 (10.1 bigger guide bee, 10.2 wing flap via vertex shader on GLB, 10.3 orbit path around jar, 10.4 build+verify).
 - Session #22: resumed at 9.6; 9.6 done, Step 9 DONE. User repeated: site too slow, make all pages load faster.
 - Session #21: resumed at 9.2 (GLB re-optimize). Previous session stopped by usage policy while inspecting model size.

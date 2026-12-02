@@ -17,7 +17,7 @@ export default function BeeGuide() {
         start: 0, end: 'max',
         onUpdate: (self) => {
           const p = self.progress, w = window.innerWidth, h = window.innerHeight
-          const x = (0.5 + 0.44 * Math.sin(p * Math.PI * 9)) * (w - 60)
+          const x = (0.5 + 0.44 * Math.sin(p * Math.PI * 9)) * (w - 100)
           const y = (0.25 + 0.5 * Math.abs(Math.sin(p * Math.PI * 6))) * h
           xTo(x); yTo(y)
           gsap.to(el, { scaleX: x < lastX ? -1 : 1, duration: 0.3, overwrite: 'auto' })
