@@ -3,10 +3,10 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 9 (NEW, session #19) → PERFORMANCE pass (user: "website is too slow, pages take a lot of time loading, make it faster")
-- Last action: Session #19 resumed, npm install done.
-- NEXT ACTION: see Plan → Step 9 micro-tasks.
+- Last action: Session #20 resumed; verified 9.1, 9.3, 9.4, 9.6(chunks) done in commit b7d0c33; build OK.
+- NEXT ACTION: 9.5 resize images in public/images (max 1280px, q72), Gallery.jsx img lazy; then 9.2 GLB 512px textures.
 - Project runs?: YES (session #18)
-- Last updated: 2026-12-03 00:05 (Asia/Dhaka) by Session #19
+- Last updated: 2026-12-03 00:10 (Asia/Dhaka) by Session #20
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -218,10 +218,10 @@ golden, and alive. =============================================================
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
 - [ ] Step 9: Performance pass (user request session #19)
-  - [ ] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
+  - [x] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
   - [ ] 9.2 Re-optimize GLB (fewer tris, 512px textures)
-  - [ ] 9.3 Non-blocking Google Fonts; shorter preloader
-  - [ ] 9.4 Static grain (no full-screen animated repaint), drop extra backdrop-filters
+  - [x] 9.3 Non-blocking Google Fonts; shorter preloader
+  - [x] 9.4 Static grain (no full-screen animated repaint), drop extra backdrop-filters
   - [ ] 9.5 Recompress/resize images; lazy+async decode on all below-fold imgs
   - [ ] 9.6 Vendor chunk split; build + measure; screenshots
 
@@ -241,6 +241,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #20: resumed at 9.5 (9.1,9.3,9.4 verified done).
 - Session #19: user said site is too slow; started Step 9 performance pass.
 - Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
 - Session #2: started 2026-12-02 21:35, resuming at Step 1. Step 1 done; stopped (usage policy) while generating AI photos in Step 2.
