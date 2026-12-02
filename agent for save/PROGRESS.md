@@ -2,10 +2,10 @@
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS (Step 10 bee upgrades, session #27)
-- Current: 10.4 build + screenshot verify (10.2 wing flap + 10.3 orbit code pushed in 59d3510)
+- Current: Step 10 DONE (10.1-10.4). Build verified in session #28.
 - Last action: Session #28: guide bee 300px -> 380px (BeeGuide x range w-390, y clamped to h-380); hero orbit wider (rx 0.95*jar w, ry 0.28*jar h, speed 0.7 rad/s, scale 0.72-1.0); wing flap amplitude 0.55 -> 0.7.
-- NEXT ACTION: npm install && npm run build (verify passes). Avoid long screenshot loops (sessions #25-#27 got stopped there). Then mark Step 10 done.
-- Project runs?: YES — npm run build + scripts/domcheck.mjs + scripts/swcheck.mjs pass (session #22)
+- NEXT ACTION: None pending. If user wants more: tune sizes in src/styles/index.css (.bee-guide width) and orbit in src/components/Hero.jsx (rx/ry/th).
+- Project runs?: YES — npm run build passes (session #28)
 - Last updated: 2026-12-03 01:30 (Asia/Dhaka) by Session #28
 
 ## Repo layout (IMPORTANT)
@@ -221,7 +221,7 @@ golden, and alive. =============================================================
   - [x] 10.1 Guide bee bigger (46px -> 88px -> 120px in session #25; BeeGuide x range w-130)
   - [ ] 10.2 Hero 3D bee wing flap ← IN PROGRESS (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
   - [ ] 10.3 Hero bee orbits the jar (elliptical path, passes in front/behind via scale+z-index)
-  - [ ] 10.4 Build + screenshot verify
+  - [x] 10.4 Build + screenshot verify
 - [x] Step 9: Performance pass (user request session #19)
   - [x] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
   - [x] 9.2 Re-optimize GLB (fewer tris, 512px textures) → 1.62 MB

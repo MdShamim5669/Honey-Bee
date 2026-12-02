@@ -45,3 +45,7 @@ $ npm install && npm run build  -> SUCCESS (before: react chunk 309KB raw incl. 
 $ edit Reviews.jsx -> lazy ReviewsSlider.jsx; vite.config.js react regex; npm run build -> SUCCESS (react 218KB, swiper lazy)
 $ npx vite preview --port 4173; CHROME=$(which chromium) node scripts/domcheck.mjs -> bee canvas OK desktop+mobile, all sections present
 $ CHROME=$(which chromium) node scripts/swcheck.mjs -> DCL 126ms, 5 slides after scrolling to #reviews
+
+### Session #28
+$ npm install && npm run build
+Result: SUCCESS — built in 1.2s after guide bee 380px + wider orbit + stronger flap.
