@@ -2,7 +2,7 @@
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 0/8 → project setup and plan
+- Current: Step 1/8 → 1.1 scaffold Vite+React+Tailwind (package.json, npm install)
 - Last action: Repo skeleton, checkpoint/autopush scripts, logs created
 - NEXT ACTION: Step 1 — scaffold Vite + React + Tailwind in repo root (see Plan)
 - Project runs?: NOT YET (no code)
@@ -233,4 +233,5 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
-- Session #1: started 2026-12-02, new task.
+- Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
+- Session #2: started 2026-12-02 21:35, resuming at Step 1.
