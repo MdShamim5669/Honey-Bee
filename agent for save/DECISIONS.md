@@ -1,0 +1,16 @@
+# DECISIONS
+
+### 1. Where progress vs website code lives
+Decision: Website code in repo root; agent logs/scripts in `agent for save/` folder of the same repo.
+Why: User said "save progress in the progress repo, website work in the honey bee website repo", but only
+one repo (Honey-Bee) was given/exists, and the user had created an "agent for save" folder in it.
+
+### 2. Tech stack
+Decision: Option A — React + Vite + Tailwind CSS + GSAP (ScrollTrigger, MotionPath) + Lenis + three.js (for the GLB bee) + Swiper + lucide-react.
+Why: Recommended by the task; three.js needed to render the user's GLB bee model.
+Framer Motion skipped: GSAP covers all animations (fewer deps).
+
+### 3. 3D bee
+Decision: Render the GLB with three.js in the hero; optimized copy (resized webp textures) in public/models/.
+Why: Original is 40 MB — too heavy for web. Model has no animation/separate wings, so "flapping"
+is simulated with a fast micro-buzz + hover sine; original kept in assets/.

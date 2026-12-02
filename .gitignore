@@ -1,0 +1,20 @@
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.cache/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.git-credentials
+.DS_Store
+Thumbs.db
+agent for save/scripts/logs/autopush.log
+agent for save/scripts/logs/autopush.heartbeat
+agent for save/scripts/logs/autopush.tmp
