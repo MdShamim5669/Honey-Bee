@@ -1,11 +1,13 @@
 // 3D honey bee rendered from public/models/bee.glb (user's GLB, optimized with gltf-transform).
 // three.js is lazy-loaded so it never blocks first paint. The model has no wing animation,
-// so "flight" is a hover sine + micro-buzz; hovering the canvas makes the buzz faster.
+// so wing flap is done in a vertex shader (step 10.2): wing vertices (selected by position,
+// see scripts/beeverts.mjs + DECISIONS) are rotated around a hinge near the thorax.
+// Heading (yaw) comes from the Hero orbit loop via the `heading` ref (step 10.3).
 import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '../utils/anim'
 import { Bee } from './Decor'
 
-export default function BeeCanvas({ className = '' }) {
+export default function BeeCanvas({ className = '', heading }) {
   const host = useRef(null)
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -47,6 +49,30 @@ export default function BeeCanvas({ className = '' }) {
         const size = box.getSize(new THREE.Vector3()); const centre = box.getCenter(new THREE.Vector3())
         const s = 1.3 / Math.max(size.x, size.y, size.z)
         model.scale.setScalar(s); model.position.sub(centre.multiplyScalar(s))
+        // Wing flap shader. Positions are KHR_mesh_quantization int16-normalised (-1..1),
+        // head = +Z, back = +Y. Wings: z in (-0.95, 0.1) and (y>0.3 & |x|>0.22 or y>0.5).
+        const flap = { value: 0 }
+        model.traverse((o) => {
+          if (!o.isMesh) return
+          o.frustumCulled = false
+          ;[].concat(o.material).forEach((m) => {
+            m.onBeforeCompile = (sh) => {
+              sh.uniforms.uFlap = flap
+              sh.vertexShader = 'uniform float uFlap;\n' + sh.vertexShader.replace('#include <begin_vertex>', `
+                vec3 transformed = vec3(position);
+                float wSide = position.x < 0.0 ? -1.0 : 1.0;
+                bool isWing = position.z < 0.1 && position.z > -0.95 &&
+                  ((position.y > 0.3 && abs(position.x) > 0.22) || position.y > 0.5);
+                if (isWing) {
+                  vec2 hinge = vec2(0.2 * wSide, 0.3);
+                  vec2 d = transformed.xy - hinge;
+                  float a = -uFlap * wSide;
+                  transformed.xy = hinge + vec2(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a));
+                }`)
+            }
+            m.needsUpdate = true
+          })
+        })
         const pivot = new THREE.Group(); pivot.add(model); scene.add(pivot)
         pivot.rotation.set(0.25, -0.6, 0)
         setLoaded(true)
@@ -76,9 +102,12 @@ export default function BeeCanvas({ className = '' }) {
           if (!visible) return
           const t = (performance.now() - t0) / 1000
           const buzz = still ? 0 : (fast ? 0.018 : 0.007)
+          // Wings: fast flap (faster on hover); amplitude ~0.55 rad up/down.
+          flap.value = still ? 0 : Math.sin(t * (fast ? 62 : 44)) * 0.55 - 0.1
+          const yaw = heading?.current?.yaw ?? -0.6
           pivot.position.y = still ? 0 : Math.sin(t * 1.6) * 0.12 + Math.sin(t * 70) * buzz
           pivot.position.x = still ? 0 : Math.cos(t * 0.9) * 0.06
-          pivot.rotation.y += ((-0.6 + mouse.x * 0.8) - pivot.rotation.y) * 0.05
+          pivot.rotation.y += ((yaw + mouse.x * 0.3) - pivot.rotation.y) * 0.08
           pivot.rotation.x += ((0.25 + mouse.y * 0.4) - pivot.rotation.x) * 0.05
           pivot.rotation.z = still ? 0 : Math.sin(t * 1.3) * 0.06
           renderer.render(scene, camera)

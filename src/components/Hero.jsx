@@ -26,6 +26,39 @@ export default function Hero({ ready }) {
     return () => ctx.revert()
   }, [ready])
 
+  // Step 10.3: the 3D bee flies an elliptical orbit around the jar. Lower half of the
+  // ellipse = in front of the jar (bigger, z-index above), upper half = behind it.
+  const heading = useRef({ yaw: -0.6 })
+  useEffect(() => {
+    const art = root.current.querySelector('.hero__art')
+    const jar = art.querySelector('.hero__jar'), bee = art.querySelector('.hero__bee')
+    const orbit = bee.querySelector('.hero__bee-orbit')
+    if (reducedMotion()) { gsap.set(bee, { left: '50%', top: '-6%' }); return }
+    let visible = true, raf
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(art)
+    const t0 = performance.now()
+    const tick = () => {
+      raf = requestAnimationFrame(tick)
+      if (!visible) return
+      const t = (performance.now() - t0) / 1000
+      const th = t * 0.55 + Math.PI * 0.75
+      const a = art.getBoundingClientRect(), j = jar.getBoundingClientRect()
+      const bw = bee.offsetWidth
+      const cx = j.left - a.left + j.width / 2, cy = j.top - a.top + j.height * 0.42
+      const rx = j.width * 0.78, ry = j.height * 0.2
+      const front = Math.sin(th)
+      const sc = 0.78 + 0.22 * front
+      const x = cx + rx * Math.cos(th) - bw / 2
+      const y = cy + ry * front - bw / 2 + Math.sin(t * 1.7) * bw * 0.05
+      orbit.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`
+      bee.style.zIndex = front > 0 ? 3 : 1
+      // Heading: direction of travel on the ellipse (x = -sin, depth = cos).
+      heading.current.yaw = Math.atan2(-Math.sin(th), Math.cos(th) * 0.7)
+    }
+    tick()
+    return () => { cancelAnimationFrame(raf); io.disconnect() }
+  }, [])
+
   // Mouse-move parallax at different depths.
   useEffect(() => {
     if (reducedMotion() || isTouch()) return
@@ -86,7 +119,7 @@ export default function Hero({ ready }) {
           <div className="hero__glow" data-depth="0.2" />
           <div className="hero__jar" data-depth="0.6"><Jar /></div>
           <div className="hero__dipper" data-depth="0.9"><Dipper /></div>
-          <div className="hero__bee" data-depth="1.4"><BeeCanvas /></div>
+          <div className="hero__bee" data-depth="1.4"><div className="hero__bee-orbit"><BeeCanvas heading={heading} /></div></div>
         </div>
       </div>
 
