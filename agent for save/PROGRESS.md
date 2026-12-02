@@ -6,7 +6,7 @@
 - Last action: Session #12 pushed fix(8.2) (smaller hero bee, cart drawer shadow hidden when closed). Session #13 re-running build + check.
 - NEXT ACTION: `npm install && npm run build`, then `npx vite preview --port 4173 &` + `node scripts/check.mjs` (screenshots → output/preview/). Then write README.md.
 - Project runs?: BUILD YES (session #11)
-- Last updated: 2026-12-02 23:35 (Asia/Dhaka) by Session #13
+- Last updated: 2026-12-02 23:50 (Asia/Dhaka) by Session #17
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -249,3 +249,4 @@ npm run build    # production build
 - Session #14: started 2026-12-02 23:40, resuming at Step 8.3 (#13 found desktop hero missing bee; checking BeeCanvas).
 - Session #15: started 2026-12-02 23:45, resuming at Step 8.3 (desktop hero bee check; BeeCanvas.jsx).
 - Session #16: started 2026-12-02 23:50, resuming at Step 8.3 (desktop hero bee check). Strategy: verify via DOM/canvas pixel checks, avoid viewing screenshots.
+- Session #17: started 2026-12-02 23:50, resuming at 8.3 (#16 verified bee canvas via pixel count; was rerunning cart check in scripts/domcheck.mjs).
