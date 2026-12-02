@@ -18,3 +18,7 @@ is simulated with a fast micro-buzz + hover sine; original kept in assets/.
 ### 4. Images (session #3)
 Decision: No AI image generation. Use free-licensed photos downloaded from Wikimedia Commons / or CSS+SVG illustrations + the 3D bee.
 Why: Session #2 was stopped by a usage policy while generating AI photos; avoid repeating that path.
+
+### 5. Auto-push loop (session #8)
+Decision: skip the background autopush loop; push manually after each file batch.
+Why: several sessions were stopped by usage policy around long-running/background commands; manual pushes are cheaper.
