@@ -40,7 +40,7 @@ export default function BeeCanvas({ className = '' }) {
         // Normalise size + centre.
         const box = new THREE.Box3().setFromObject(model)
         const size = box.getSize(new THREE.Vector3()); const centre = box.getCenter(new THREE.Vector3())
-        const s = 2.2 / Math.max(size.x, size.y, size.z)
+        const s = 1.3 / Math.max(size.x, size.y, size.z)
         model.scale.setScalar(s); model.position.sub(centre.multiplyScalar(s))
         const pivot = new THREE.Group(); pivot.add(model); scene.add(pivot)
         pivot.rotation.set(0.25, -0.6, 0)
