@@ -64,12 +64,12 @@ export default function BeeCanvas({ className = '' }) {
         let visible = true
         const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(el)
         const still = reducedMotion()
-        const clock = new THREE.Clock()
+        const t0 = performance.now()
         let raf
         const tick = () => {
           raf = requestAnimationFrame(tick)
           if (!visible) return
-          const t = clock.getElapsedTime()
+          const t = (performance.now() - t0) / 1000
           const buzz = still ? 0 : (fast ? 0.018 : 0.007)
           pivot.position.y = still ? 0 : Math.sin(t * 1.6) * 0.12 + Math.sin(t * 70) * buzz
           pivot.position.x = still ? 0 : Math.cos(t * 0.9) * 0.06
