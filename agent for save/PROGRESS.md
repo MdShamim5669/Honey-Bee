@@ -3,8 +3,8 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 1/8 → 1.1 scaffold Vite+React+Tailwind (package.json, npm install)
-- Last action: Repo skeleton, checkpoint/autopush scripts, logs created
-- NEXT ACTION: Step 1 — scaffold Vite + React + Tailwind in repo root (see Plan)
+- Last action: deps installed, public/models/bee.glb optimized (3 MB)
+- NEXT ACTION: Step 2 — generate AI images into public/images (webp), then Step 3 core files
 - Project runs?: NOT YET (no code)
 - Last updated: 2026-12-02 21:40 (Asia/Dhaka) by Session #1
 
@@ -209,7 +209,7 @@ golden, and alive. =============================================================
 
 ## Plan
 - [x] Step 0: Repo setup, scripts, plan
-- [ ] Step 1: Scaffold Vite + React + Tailwind + GSAP + Lenis + three; optimize GLB → public/models/bee.glb
+- [x] Step 1: Scaffold Vite + React + Tailwind + GSAP + Lenis + three; optimize GLB → public/models/bee.glb
 - [ ] Step 2: Images (AI-generated, webp) into public/images
 - [ ] Step 3: Core: styles/design tokens, Lenis+ScrollTrigger hook, Preloader, Cursor, Navbar (+mega dropdown, mobile menu, progress bar)
 - [ ] Step 4: Hero (3D bee canvas + jar + parallax + drip) and About (cards, counters, reveal)

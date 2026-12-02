@@ -11,3 +11,12 @@ Result: 1 mesh, 3 textures (jpeg color, jpeg ORM, png normal), KHR_mesh_quantiza
 ### 3. Create structure/scripts
 $ mkdir ...; pdftotext instructions → agent for save/AI_AGENT_INSTRUCTIONS.md (token redacted)
 Result: SUCCESS
+
+### 4. Install deps (session #2)
+$ npm install react react-dom gsap lenis three swiper lucide-react ; npm install -D vite @vitejs/plugin-react tailwindcss @tailwindcss/vite
+Result: SUCCESS — see package.json (Vite 8, React 19, Tailwind 4 via @tailwindcss/vite)
+
+### 5. Optimize GLB
+$ (cd /tmp/gt && npm i @gltf-transform/cli)   # temp tool, NOT a project dep
+$ gltf-transform optimize "assets/honey_bee (1).glb" public/models/bee.glb --texture-compress webp --texture-size 1024 --compress meshopt --simplify-ratio 0.05 --simplify-error 0.002
+Result: SUCCESS — 40.1 MB → 3.09 MB, ~240k tris (was 2.7M). three.js needs MeshoptDecoder.
