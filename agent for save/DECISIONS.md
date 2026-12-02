@@ -14,3 +14,7 @@ Framer Motion skipped: GSAP covers all animations (fewer deps).
 Decision: Render the GLB with three.js in the hero; optimized copy (resized webp textures) in public/models/.
 Why: Original is 40 MB — too heavy for web. Model has no animation/separate wings, so "flapping"
 is simulated with a fast micro-buzz + hover sine; original kept in assets/.
+
+### 4. Images (session #3)
+Decision: No AI image generation. Use free-licensed photos downloaded from Wikimedia Commons / or CSS+SVG illustrations + the 3D bee.
+Why: Session #2 was stopped by a usage policy while generating AI photos; avoid repeating that path.

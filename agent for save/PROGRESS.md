@@ -234,4 +234,5 @@ npm run build    # production build
 
 ## Session History
 - Session #1: started 2026-12-02, new task. Step 0 done; stopped during npm install (nothing pushed after step 0).
-- Session #2: started 2026-12-02 21:35, resuming at Step 1.
+- Session #2: started 2026-12-02 21:35, resuming at Step 1. Step 1 done; stopped (usage policy) while generating AI photos in Step 2.
+- Session #3: started 2026-12-02 21:40, resuming at Step 2. Decided NOT to use AI image generation (see DECISIONS #4).
