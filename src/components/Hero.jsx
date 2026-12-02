@@ -41,13 +41,13 @@ export default function Hero({ ready }) {
       raf = requestAnimationFrame(tick)
       if (!visible) return
       const t = (performance.now() - t0) / 1000
-      const th = t * 0.55 + Math.PI * 0.75
+      const th = t * 0.7 + Math.PI * 0.75
       const a = art.getBoundingClientRect(), j = jar.getBoundingClientRect()
       const bw = bee.offsetWidth
       const cx = j.left - a.left + j.width / 2, cy = j.top - a.top + j.height * 0.42
-      const rx = j.width * 0.78, ry = j.height * 0.2
+      const rx = j.width * 0.95, ry = j.height * 0.28
       const front = Math.sin(th)
-      const sc = 0.78 + 0.22 * front
+      const sc = 0.72 + 0.28 * front
       const x = cx + rx * Math.cos(th) - bw / 2
       const y = cy + ry * front - bw / 2 + Math.sin(t * 1.7) * bw * 0.05
       orbit.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`

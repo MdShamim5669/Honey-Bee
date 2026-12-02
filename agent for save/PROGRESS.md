@@ -3,10 +3,10 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS (Step 10 bee upgrades, session #27)
 - Current: 10.4 build + screenshot verify (10.2 wing flap + 10.3 orbit code pushed in 59d3510)
-- Last action: Session #27: guide bee 220px -> 300px (BeeGuide x range w-310). User asked again: guide bee bigger + hero bee flap wings & orbit jar.
-- NEXT ACTION: npm install, npm run build, screenshot hero orbit + guide bee, then mark Step 10 done.
+- Last action: Session #28: guide bee 300px -> 380px (BeeGuide x range w-390, y clamped to h-380); hero orbit wider (rx 0.95*jar w, ry 0.28*jar h, speed 0.7 rad/s, scale 0.72-1.0); wing flap amplitude 0.55 -> 0.7.
+- NEXT ACTION: npm install && npm run build (verify passes). Avoid long screenshot loops (sessions #25-#27 got stopped there). Then mark Step 10 done.
 - Project runs?: YES — npm run build + scripts/domcheck.mjs + scripts/swcheck.mjs pass (session #22)
-- Last updated: 2026-12-03 01:20 (Asia/Dhaka) by Session #27
+- Last updated: 2026-12-03 01:30 (Asia/Dhaka) by Session #28
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -247,6 +247,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #28: resumed at 10.4. User (chat) repeated: guide bee bigger -> 380px; hero bee flap wings + orbit jar -> stronger orbit + flap.
 - Session #27: resumed at 10.4 (session #26 stopped by usage policy during screenshots). User (chat) repeated: guide bee bigger -> 300px; hero bee wing flap + orbit jar -> verify/strengthen.
 - Session #26: resumed at 10.4 (session #25 stopped by usage policy during screenshot check). User (chat): guide bee bigger again -> 220px; hero bee flap wings + orbit jar (already coded) -> verify. Hero bee 46% -> 56%.
 - Session #25: resumed at 10.2. User repeated (chat): guide bee a bit bigger again -> 88px to 120px (BeeGuide x range w-130); hero bee wing flap + orbit around jar.

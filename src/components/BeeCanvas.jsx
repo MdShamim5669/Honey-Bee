@@ -103,7 +103,7 @@ export default function BeeCanvas({ className = '', heading }) {
           const t = (performance.now() - t0) / 1000
           const buzz = still ? 0 : (fast ? 0.018 : 0.007)
           // Wings: fast flap (faster on hover); amplitude ~0.55 rad up/down.
-          flap.value = still ? 0 : Math.sin(t * (fast ? 62 : 44)) * 0.55 - 0.1
+          flap.value = still ? 0 : Math.sin(t * (fast ? 62 : 46)) * 0.7 - 0.1
           const yaw = heading?.current?.yaw ?? -0.6
           pivot.position.y = still ? 0 : Math.sin(t * 1.6) * 0.12 + Math.sin(t * 70) * buzz
           pivot.position.x = still ? 0 : Math.cos(t * 0.9) * 0.06

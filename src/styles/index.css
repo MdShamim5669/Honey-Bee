@@ -472,7 +472,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @media (max-width: 1024px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand, .footer__news { grid-column: 1 / -1; } }
 
 /* ---------- Bee guide & svg bee ---------- */
-.bee-guide { position: fixed; z-index: 95; top: 0; left: 0; width: 300px; pointer-events: none; }
+.bee-guide { position: fixed; z-index: 95; top: 0; left: 0; width: 380px; pointer-events: none; }
 .wing { transform-box: fill-box; transform-origin: 50% 100%; animation: flap .09s ease-in-out infinite alternate; }
 .wing--r { animation-delay: .045s; }
 @keyframes flap { from { transform: scaleY(1) rotate(0deg); } to { transform: scaleY(.35) rotate(-8deg); } }
