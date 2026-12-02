@@ -1,4 +1,4 @@
-// Preloader: honey fills a hexagon 0 -> 100%, then the screen splits open to reveal the hero (~1.8s).
+// Preloader: honey fills a hexagon 0 -> 100%, then the screen splits open to reveal the hero (~1.2s, shortened in perf pass 9.3).
 import { useEffect, useRef } from 'react'
 import { gsap, reducedMotion } from '../utils/anim'
 
@@ -11,12 +11,12 @@ export default function Preloader({ onDone }) {
     const pct = r.querySelector('.preloader__pct')
     const o = { p: 0 }
     const tl = gsap.timeline({ onComplete: () => { document.body.classList.remove('is-loading'); onDone() } })
-    tl.to(o, { p: 100, duration: reducedMotion() ? 0.2 : 1.1, ease: 'power2.inOut',
+    tl.to(o, { p: 100, duration: reducedMotion() ? 0.2 : 0.6, ease: 'power2.inOut',
       onUpdate: () => { fill.setAttribute('y', String(115.5 - o.p * 1.155)); pct.textContent = Math.round(o.p) + '%' } })
-      .to(r.querySelector('.preloader__hex'), { scale: 1.2, opacity: 0, duration: 0.3, ease: 'power2.in' })
+      .to(r.querySelector('.preloader__hex'), { scale: 1.2, opacity: 0, duration: 0.2, ease: 'power2.in' })
       .to(pct, { opacity: 0, duration: 0.2 }, '<')
-      .to(r.querySelector('.preloader__half--top'), { yPercent: -100, duration: 0.6, ease: 'expo.inOut' }, '-=0.05')
-      .to(r.querySelector('.preloader__half--bot'), { yPercent: 100, duration: 0.6, ease: 'expo.inOut' }, '<')
+      .to(r.querySelector('.preloader__half--top'), { yPercent: -100, duration: 0.45, ease: 'expo.inOut' }, '-=0.05')
+      .to(r.querySelector('.preloader__half--bot'), { yPercent: 100, duration: 0.45, ease: 'expo.inOut' }, '<')
     return () => { tl.kill(); document.body.classList.remove('is-loading') }
   }, [onDone])
 

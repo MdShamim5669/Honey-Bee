@@ -15,13 +15,18 @@ export default function BeeCanvas({ className = '' }) {
     let cleanup = () => {}
     ;(async () => {
       try {
+        // perf(9.1): wait for window load + an idle slot so the 3D bee never competes
+        // with first paint, fonts or hero images.
+        if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true }))
+        await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 300)))
+        if (disposed) return
         const THREE = await import('three')
         const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
         const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js')
         if (disposed || !host.current) return
         const el = host.current
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+        const renderer = new THREE.WebGLRenderer({ antialias: window.devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' })
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
         renderer.outputColorSpace = THREE.SRGBColorSpace
         renderer.toneMapping = THREE.ACESFilmicToneMapping
         el.appendChild(renderer.domElement)
