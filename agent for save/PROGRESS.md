@@ -6,7 +6,7 @@
 - Last action: 9.2 done: public/models/bee.glb 3.09 MB → 1.62 MB.
 - NEXT ACTION: 9.6 npm run build, check chunk sizes, verify bee still renders (scripts/domcheck.mjs).
 - Project runs?: YES (session #18)
-- Last updated: 2026-12-03 00:10 (Asia/Dhaka) by Session #21
+- Last updated: 2026-12-03 00:25 (Asia/Dhaka) by Session #22
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -242,6 +242,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #22: resumed at 9.6 (build + measure). User repeated: site too slow, make all pages load faster.
 - Session #21: resumed at 9.2 (GLB re-optimize). Previous session stopped by usage policy while inspecting model size.
 - Session #20: resumed at 9.5 (9.1,9.3,9.4 verified done).
 - Session #19: user said site is too slow; started Step 9 performance pass.
