@@ -19,3 +19,9 @@
 - cookies.webp (960x580): File:Oatmeal-Cookie.jpg — Evan-Amos — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Oatmeal-Cookie.jpg
 - flower.webp (1280x1707): File:Pink wildflowers with a small butterfly in Azerbaijan.jpg — VGER25 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pink_wildflowers_with_a_small_butterfly_in_Azerbaijan.jpg
 - beeswax.webp (960x638): File:Melting beeswax.jpg — Simon A. Eugster — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Melting_beeswax.jpg
+- meadow.webp (1920x1440): File:Bee pollinating a Flower.jpg — TableCat — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bee_pollinating_a_Flower.jpg
+- beekeeper.webp (1280x852): File:20140905-AMS-LSC-0750 (14965503500).jpg — U.S. Department of Agriculture
+
+Lance Cheung/Photojournalist/USDA/Lance Cheung — Public domain — https://commons.wikimedia.org/wiki/File:20140905-AMS-LSC-0750_(14965503500).jpg
+- hive-1.webp (1280x971): File:Apiary at Mission Santa Barbara, ca.1906-1925 (CHS-4173).jpg — C. C. Pierce — Public domain — https://commons.wikimedia.org/wiki/File:Apiary_at_Mission_Santa_Barbara,_ca.1906-1925_(CHS-4173).jpg
+- hive-2.webp (1280x853): File:Kyburg 2010-11-01 13-37-18 ShiftN.jpg — Roland zh — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Kyburg_2010-11-01_13-37-18_ShiftN.jpg
