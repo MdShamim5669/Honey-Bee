@@ -1,12 +1,12 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: IN PROGRESS (Step 10 bee upgrades, session #26)
+- Overall: IN PROGRESS (Step 10 bee upgrades, session #27)
 - Current: 10.4 build + screenshot verify (10.2 wing flap + 10.3 orbit code pushed in 59d3510)
-- Last action: Session #26: guide bee 160px -> 220px (BeeGuide x range w-230); hero 3D bee .hero__bee width 46% -> 56% (user asked bigger again).
+- Last action: Session #27: guide bee 220px -> 300px (BeeGuide x range w-310). User asked again: guide bee bigger + hero bee flap wings & orbit jar.
 - NEXT ACTION: npm install, npm run build, screenshot hero orbit + guide bee, then mark Step 10 done.
 - Project runs?: YES — npm run build + scripts/domcheck.mjs + scripts/swcheck.mjs pass (session #22)
-- Last updated: 2026-12-03 01:05 (Asia/Dhaka) by Session #26
+- Last updated: 2026-12-03 01:20 (Asia/Dhaka) by Session #27
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -247,6 +247,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #27: resumed at 10.4 (session #26 stopped by usage policy during screenshots). User (chat) repeated: guide bee bigger -> 300px; hero bee wing flap + orbit jar -> verify/strengthen.
 - Session #26: resumed at 10.4 (session #25 stopped by usage policy during screenshot check). User (chat): guide bee bigger again -> 220px; hero bee flap wings + orbit jar (already coded) -> verify. Hero bee 46% -> 56%.
 - Session #25: resumed at 10.2. User repeated (chat): guide bee a bit bigger again -> 88px to 120px (BeeGuide x range w-130); hero bee wing flap + orbit around jar.
 - Session #24: resumed at 10.1 (session #23 stopped by usage policy while writing BeeCanvas wing flap + orbit; nothing pushed). 10.1 done.
