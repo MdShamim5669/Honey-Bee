@@ -133,7 +133,7 @@ export default function Navbar() {
           </div>
         </div>
       </header>
-      <div id="mobile-menu" className={`mobile-menu honeycomb-bg ${menu ? 'is-open' : ''}`} aria-hidden={!menu} inert={!menu ? '' : undefined}>
+      <div id="mobile-menu" className={`mobile-menu honeycomb-bg ${menu ? 'is-open' : ''}`} aria-hidden={!menu} inert={!menu}>
         {NAV.map((n, i) => (
           <a key={n} href={idOf(n)} onClick={(e) => go(e, idOf(n))} style={{ transitionDelay: menu ? `${0.15 + i * 0.05}s` : '0s' }}>{n}</a>
         ))}
