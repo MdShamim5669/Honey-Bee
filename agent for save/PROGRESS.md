@@ -2,11 +2,11 @@
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 8 → build + runtime test + README
-- Last action: Session #11: all components exist (Contact/Footer/Social pushed by #10). `npm install && npm run build` PASSES (vite 8, ~1.2s).
-- NEXT ACTION: runtime check with playwright (scripts/check.mjs: vite preview, collect console errors, screenshots → output/preview/), fix errors, then README + final QA.
+- Current: Step 8 → 8.3 verify fix screenshots, 8.4 README, 8.5 final QA
+- Last action: Session #12 pushed fix(8.2) (smaller hero bee, cart drawer shadow hidden when closed). Session #13 re-running build + check.
+- NEXT ACTION: `npm install && npm run build`, then `npx vite preview --port 4173 &` + `node scripts/check.mjs` (screenshots → output/preview/). Then write README.md.
 - Project runs?: BUILD YES (session #11)
-- Last updated: 2026-12-02 23:30 (Asia/Dhaka) by Session #11
+- Last updated: 2026-12-02 23:35 (Asia/Dhaka) by Session #13
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -245,3 +245,4 @@ npm run build    # production build
 - Session #10: started 2026-12-02 23:15, resuming at Benefits/Gallery (sessions #9 pushed Navbar..Process).
 - Session #11: started 2026-12-02 23:28, resuming at Step 8 (build passes).
 - Session #12: started 2026-12-02 23:32, resuming at Step 8 (after runtime check; #11 was fixing bee size + cart drawer shadow, not pushed).
+- Session #13: started 2026-12-02 23:35, resuming at Step 8.3 (fix 8.2 was pushed by #12).
