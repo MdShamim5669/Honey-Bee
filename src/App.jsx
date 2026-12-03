@@ -6,6 +6,7 @@ import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
 import CartDrawer from './components/CartDrawer'
+import PaymentResult from './components/PaymentResult'
 import BeeGuide from './components/BeeGuide'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -49,6 +50,7 @@ export default function App() {
       <Cursor />
       <Navbar />
       <CartDrawer />
+      <PaymentResult />
       <BeeGuide />
       <main id="main">
         <Hero ready={ready} />

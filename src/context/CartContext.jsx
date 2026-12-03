@@ -24,13 +24,14 @@ export function CartProvider({ children }) {
   }, [])
   const setQty = useCallback((key, qty) =>
     setItems((list) => (qty <= 0 ? list.filter((i) => i.key !== key) : list.map((i) => (i.key === key ? { ...i, qty } : i)))), [])
+  const clear = useCallback(() => setItems([]), [])
   const remove = useCallback((key) => setItems((list) => list.filter((i) => i.key !== key)), [])
 
   const value = useMemo(() => {
     const count = items.reduce((s, i) => s + i.qty, 0)
     const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0)
-    return { items, count, subtotal, add, setQty, remove, open, setOpen, bump }
-  }, [items, add, setQty, remove, open, bump])
+    return { items, count, subtotal, add, setQty, remove, clear, open, setOpen, bump }
+  }, [items, add, setQty, remove, clear, open, bump])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
