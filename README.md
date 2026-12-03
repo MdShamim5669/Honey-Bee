@@ -94,3 +94,9 @@ Every checkout is saved as an order (`api/_lib/orders.js`): `pending` at checkou
 After payment, the site shows a result banner (`src/components/PaymentResult.jsx`) and clears the cart on success.
 
 E2E check: `npm run dev -- --port 5180` then `CHROME=$(which chromium) node scripts/paycheck.mjs`.
+
+
+## Stripe extras
+- `GET /api/stripe/health` → `{ available, mode, webhook }`. The checkout disables the card option when Stripe isn't configured.
+- `POST /api/stripe/webhook` → marks orders paid/failed/cancelled. In Stripe Dashboard → Developers → Webhooks add `https://<your-site>/api/stripe/webhook` with events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, then set `STRIPE_WEBHOOK_SECRET` (whsec_...).
+- Local tests (no network): `node "agent for save/scripts/stripecheck.mjs"`

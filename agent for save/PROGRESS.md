@@ -1,12 +1,12 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: DONE (all steps incl. Step 12 payments + Step 13 orders DB; session #34).
+- Overall: DONE (all steps incl. Step 12 payments, Step 13 orders DB, Step 14 Stripe hardening; session #36).
 - Current: none — all planned steps done.
-- Last action: Session #34 finished Step 13 (orders store): api/_lib/orders.js (Upstash Redis/Vercel KV REST, or local JSON file .data/orders.json fallback), wired into Stripe + SSLCommerz endpoints; new GET /api/orders/status (public, minimal) and GET /api/orders/list (admin, header x-admin-key). Tested end-to-end, build passes.
-- NEXT ACTION: Nothing required. Optional: set STRIPE_SECRET_KEY + UPSTASH_REDIS_REST_URL/TOKEN + ORDERS_ADMIN_KEY in Vercel env for production.
-- Project runs?: YES — npm ci + npm run build pass; dev server /api endpoints incl. /api/orders/* respond (session #34)
-- Last updated: 2026-12-03 11:05 (Asia/Dhaka) by Session #34
+- Last action: Session #36 redid Step 14 (session #35 was stopped by usage policy before pushing): Stripe key validation (api/_lib/stripe.js stripeKeyInfo), GET /api/stripe/health, signed POST /api/stripe/webhook (STRIPE_WEBHOOK_SECRET, HMAC-SHA256, 5-min tolerance), checkout UI disables the Stripe option when health says unavailable. Local tests: `node "agent for save/scripts/stripecheck.mjs"` all pass; build passes.
+- NEXT ACTION: Nothing required. Optional for production: set STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, UPSTASH_REDIS_REST_URL/TOKEN, ORDERS_ADMIN_KEY in Vercel env; add webhook endpoint in Stripe Dashboard. Test only with sk_test_ keys / mocks (never real cards).
+- Project runs?: YES — npm ci + npm run build pass (session #36)
+- Last updated: 2026-12-03 11:20 (Asia/Dhaka) by Session #36
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -217,6 +217,7 @@ golden, and alive. =============================================================
 - [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
+- [x] Step 14: Stripe hardening — key validation, /api/stripe/health, signed /api/stripe/webhook, UI fallback (session #35 lost, redone #36)
 - [x] Step 13: Orders database (session #33/#34)
   - [x] 13.1 api/_lib/orders.js + wire into payment endpoints (commit 34b3c11)
   - [x] 13.2 /api/orders/status + /api/orders/list, E2E test, docs
@@ -255,6 +256,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #36: resumed after session #35 (Stripe improvements) was stopped by usage policy without pushing; redid Step 14 with local mocks only, tested, pushed.
 - Session #34: resumed at 13.1 (session #33 was stopped by usage policy after committing 34b3c11). Tested orders store E2E, updated README/notes. Step 13 done.
 - Session #33: resumed after 12.4 (session #32 stopped during 'verify & clean up'). Verified: clean tree, build passes, no secrets tracked, API smoke test OK. Nothing left except optional items in NEXT ACTION.
 - Session #32: resumed at 12.4; payments tested (Stripe mock, SSLCommerz sandbox, browser E2E), README updated. Step 12 done.

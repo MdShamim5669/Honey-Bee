@@ -81,3 +81,7 @@ Result: SUCCESS — pending→failed; bad ref 400; list 401 without key, 200 wit
 $ node test: createOrder→paid→failed stays paid; unknown ref → null
 Result: SUCCESS
 Note: do NOT use `pkill -f vite` in the same bash call — it killed the tool shell (exit 143).
+
+### S36-1. Re-clone + install + test Stripe hardening (session #36)
+$ git clone ... (credentials configured, token hidden); npm ci; node "agent for save/scripts/stripecheck.mjs"; npm run build
+Result: SUCCESS — 12/12 Stripe checks pass, build passes.

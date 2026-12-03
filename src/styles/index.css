@@ -525,6 +525,7 @@ img, svg, canvas, iframe { max-width: 100%; }
 .co-method { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1.5px solid rgba(43,26,14,.15); border-radius: 16px; cursor: pointer; transition: border-color .3s, background .3s; }
 .co-method input { accent-color: #2B1A0E; width: 18px; height: 18px; }
 .co-method span { display: grid; line-height: 1.25; }
+.co-method.is-disabled { opacity: .55; cursor: not-allowed; background: rgba(43,26,14,.04); }
 .co-method small { opacity: .65; font-size: .75rem; }
 .co-method.is-active { border-color: #F5B301; background: rgba(255,227,138,.3); }
 .co-method:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(245,179,1,.3); }

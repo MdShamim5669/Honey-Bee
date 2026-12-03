@@ -1,6 +1,6 @@
 // Checkout step inside the cart drawer: customer details + payment method (Stripe or SSLCommerz).
 // Prices are recomputed on the server (/api/*); we only send product id, size and qty.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CreditCard, Smartphone, Loader2, Lock } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 
@@ -16,6 +16,15 @@ export default function Checkout({ onBack }) {
   })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // null = checking, true/false = Stripe configured on the server (GET /api/stripe/health)
+  const [stripeOk, setStripeOk] = useState(null)
+  useEffect(() => {
+    let alive = true
+    fetch('/api/stripe/health').then((r) => (r.ok ? r.json() : { available: false }))
+      .then((d) => alive && setStripeOk(Boolean(d.available))).catch(() => alive && setStripeOk(false))
+    return () => { alive = false }
+  }, [])
+  useEffect(() => { if (stripeOk === false && method === 'stripe') setMethod('sslcommerz') }, [stripeOk, method])
   const shipping = subtotal >= FREE_FROM ? 0 : SHIP
   const total = subtotal + shipping
   const change = (e) => setF((v) => ({ ...v, [e.target.name]: e.target.value }))
@@ -69,10 +78,10 @@ export default function Checkout({ onBack }) {
             <Smartphone size={20} aria-hidden="true" />
             <span><b>SSLCommerz</b><small>bKash, Nagad, Rocket, local cards · pay in BDT</small></span>
           </label>
-          <label className={`co-method ${method === 'stripe' ? 'is-active' : ''}`}>
-            <input type="radio" name="method" value="stripe" checked={method === 'stripe'} onChange={() => setMethod('stripe')} />
+          <label className={`co-method ${method === 'stripe' ? 'is-active' : ''} ${stripeOk === false ? 'is-disabled' : ''}`} aria-disabled={stripeOk === false}>
+            <input type="radio" name="method" value="stripe" checked={method === 'stripe'} disabled={stripeOk === false} onChange={() => setMethod('stripe')} />
             <CreditCard size={20} aria-hidden="true" />
-            <span><b>Card (Stripe)</b><small>Visa, Mastercard, Amex · pay in USD</small></span>
+            <span><b>Card (Stripe)</b><small>{stripeOk === false ? 'Temporarily unavailable · please use SSLCommerz' : 'Visa, Mastercard, Amex · pay in USD'}</small></span>
           </label>
         </fieldset>
       </div>
