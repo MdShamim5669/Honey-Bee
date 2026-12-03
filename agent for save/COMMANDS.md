@@ -62,3 +62,11 @@ $ STRIPE_SECRET_KEY=sk_test_mock STRIPE_API_BASE=http://127.0.0.1:4010 npx vite 
 $ curl POST /api/stripe/create-checkout-session -> SUCCESS url returned; verify -> paid:true; bad product -> 400 "Unknown product or size"
 $ curl POST /api/sslcommerz/init -> SUCCESS sandbox GatewayPageURL (BDT 4920); success with bogus val_id -> redirect payment=fail INVALID_TRANSACTION; fail -> 303
 $ CHROME=$(which chromium) node scripts/paycheck.mjs -> SUCCESS redirected to sandbox.sslcommerz.com, 0 page errors; screenshot output/preview/checkout-form.png
+
+### Session #33 — final verification
+$ npm install && npm run build
+Result: SUCCESS — built in ~0.8s
+$ git grep for token/key patterns; git ls-files .env*
+Result: SUCCESS — only .env.example tracked, no secrets
+$ npx vite --port 5199 + curl / and POST /api/sslcommerz/init, /api/stripe/create-checkout-session with empty cart
+Result: SUCCESS — home 200, APIs return {"error":"Cart is empty"} validation
