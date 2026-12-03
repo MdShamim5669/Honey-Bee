@@ -70,3 +70,14 @@ $ git grep for token/key patterns; git ls-files .env*
 Result: SUCCESS — only .env.example tracked, no secrets
 $ npx vite --port 5199 + curl / and POST /api/sslcommerz/init, /api/stripe/create-checkout-session with empty cart
 Result: SUCCESS — home 200, APIs return {"error":"Cart is empty"} validation
+
+### Session #34 — orders store (step 13)
+$ npm ci && npm run build
+Result: SUCCESS — built in 1.2s
+$ ORDERS_ADMIN_KEY=<SECRET> npx vite --port 5201; curl POST /api/sslcommerz/init (wildflower 500g x2)
+Result: SUCCESS — sandbox URL, order saved as pending in .data/orders.json
+$ curl /api/orders/status?ref=..., ?ref=bad, /api/orders/list (no key / with key), POST /api/sslcommerz/ipn status=FAILED
+Result: SUCCESS — pending→failed; bad ref 400; list 401 without key, 200 with key
+$ node test: createOrder→paid→failed stays paid; unknown ref → null
+Result: SUCCESS
+Note: do NOT use `pkill -f vite` in the same bash call — it killed the tool shell (exit 143).

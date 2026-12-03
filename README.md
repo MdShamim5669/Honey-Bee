@@ -80,6 +80,17 @@ Setup:
 4. `npm run dev` serves `/api/*` through a Vite middleware; on Vercel, the `api/` folder deploys as serverless functions.
    (Netlify needs an adapter — the functions use plain Node `req`/`res`.)
 
+### Orders database
+
+Every checkout is saved as an order (`api/_lib/orders.js`): `pending` at checkout, then `paid` /
+`failed` / `cancelled` after the gateway confirms (a paid order never goes back).
+
+- Production (Vercel): set `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (or Vercel KV's
+  `KV_REST_API_URL` + `KV_REST_API_TOKEN`).
+- Without them, orders go to `.data/orders.json` (dev only; git-ignored).
+- `GET /api/orders/status?ref=HL...` — public, minimal order status.
+- `GET /api/orders/list?limit=50` with header `x-admin-key: <ORDERS_ADMIN_KEY>` — admin list (disabled if the key isn't set).
+
 After payment, the site shows a result banner (`src/components/PaymentResult.jsx`) and clears the cart on success.
 
 E2E check: `npm run dev -- --port 5180` then `CHROME=$(which chromium) node scripts/paycheck.mjs`.
