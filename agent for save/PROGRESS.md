@@ -1,12 +1,12 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: IN PROGRESS (Step 10 bee upgrades, session #27)
-- Current: Step 10 DONE (10.1-10.4). Build verified in session #28.
-- Last action: Session #30 (step 11.1): user asked (chat, Bangla) for TWO bees orbiting the jar on the hero, never stopping. src/components/Hero.jsx now renders 2 .hero__bee (2nd = .hero__bee--two) with an ORBITS array (half-lap phase offset); loop ignores prefers-reduced-motion; BeeCanvas got `alwaysFly` prop (wings never freeze). CSS for .hero__bee--two at end of src/styles/index.css. npm run build passes.
-- NEXT ACTION: None pending. Tune orbit params in ORBITS array in Hero.jsx if user wants changes.
-- Project runs?: YES — npm run build passes (session #28)
-- Last updated: 2026-12-03 10:20 (Asia/Dhaka) by Session #30
+- Overall: IN PROGRESS (Step 12 payments: Stripe + SSLCommerz, session #31)
+- Current: Step 12 → 12.1 serverless API (api/) for Stripe + SSLCommerz
+- Last action: Session #31 started. Found checkout = demo alert() in src/components/CartDrawer.jsx. Plan written below.
+- NEXT ACTION: write api/_lib/*.js + api/stripe/*.js + api/sslcommerz/*.js, then checkout modal in src/components/Checkout.jsx.
+- Project runs?: YES — npm run build passes (session #30)
+- Last updated: 2026-12-03 10:35 (Asia/Dhaka) by Session #31
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -217,6 +217,11 @@ golden, and alive. =============================================================
 - [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
+- [ ] Step 12: Payments (user request session #31: "complete payment task, SSLCommerz and Stripe, and check it works")
+  - [ ] 12.1 Vercel serverless functions in /api (server-side price calc from src/data/content.js, Stripe Checkout Session, SSLCommerz init/success/fail/cancel/ipn with validation API)  ← IN PROGRESS
+  - [ ] 12.2 Vite dev middleware so /api works on `npm run dev`
+  - [ ] 12.3 Checkout modal (customer form + choose Stripe / SSLCommerz) replacing alert() in CartDrawer.jsx; payment result banner (?payment=success|fail|cancel) + clear cart
+  - [ ] 12.4 .env.example, README payment section, test with SSLCommerz public sandbox (testbox/qwerty) + Stripe mock
 - [ ] Step 10: Bee upgrades (user request session #23)
   - [x] 10.1 Guide bee bigger (46px -> 88px -> 120px in session #25; BeeGuide x range w-130)
   - [ ] 10.2 Hero 3D bee wing flap ← IN PROGRESS (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
@@ -247,6 +252,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #31: resumed after 11.1. User (chat, Bangla): finish payment with SSLCommerz + Stripe and check it works. Started Step 12.
 - Session #28: resumed at 10.4. User (chat) repeated: guide bee bigger -> 380px; hero bee flap wings + orbit jar -> stronger orbit + flap.
 - Session #27: resumed at 10.4 (session #26 stopped by usage policy during screenshots). User (chat) repeated: guide bee bigger -> 300px; hero bee wing flap + orbit jar -> verify/strengthen.
 - Session #26: resumed at 10.4 (session #25 stopped by usage policy during screenshot check). User (chat): guide bee bigger again -> 220px; hero bee flap wings + orbit jar (already coded) -> verify. Hero bee 46% -> 56%.
