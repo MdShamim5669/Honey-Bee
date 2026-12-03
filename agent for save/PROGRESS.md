@@ -1,12 +1,12 @@
 # PROGRESS
 
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
-- Overall: IN PROGRESS (Step 12 payments: Stripe + SSLCommerz, session #31)
-- Current: Step 12 → 12.1 serverless API (api/) for Stripe + SSLCommerz
-- Last action: Session #31 started. Found checkout = demo alert() in src/components/CartDrawer.jsx. Plan written below.
-- NEXT ACTION: write api/_lib/*.js + api/stripe/*.js + api/sslcommerz/*.js, then checkout modal in src/components/Checkout.jsx.
-- Project runs?: YES — npm run build passes (session #30)
-- Last updated: 2026-12-03 10:35 (Asia/Dhaka) by Session #31
+- Overall: DONE for Step 12 (payments). Step 10.2/10.3 superseded by session #30 work (two flying 3D bees orbit jar, commit bd7e027).
+- Current: none — all planned steps done.
+- Last action: Session #32 tested payments end-to-end: Stripe (mock via STRIPE_API_BASE), SSLCommerz public sandbox (real GatewayPageURL), success validation rejects bogus val_id, browser E2E (scripts/paycheck.mjs) redirects to sandbox, 0 page errors. README payment section added. ৳ sign replaced with "BDT" (font fallback box).
+- NEXT ACTION: Nothing required. Optional: real Stripe test key in Vercel env; orders DB for api/sslcommerz/ipn.js TODO(agent).
+- Project runs?: YES — npm run build passes (session #32)
+- Last updated: 2026-12-03 (Asia/Dhaka) by Session #32
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -217,15 +217,15 @@ golden, and alive. =============================================================
 - [x] Step 6: Process (horizontal pin + SVG line), Benefits (+table), Gallery (+lightbox, marquee)
 - [x] Step 7: Reviews (Swiper), Recipes, Newsletter (confetti), Contact (form, map, FAQ), Footer, back-to-top, SEO/JSON-LD
 - [x] Step 8: Build, test, screenshots, README, final QA
-- [ ] Step 12: Payments (user request session #31: "complete payment task, SSLCommerz and Stripe, and check it works")
-  - [ ] 12.1 Vercel serverless functions in /api (server-side price calc from src/data/content.js, Stripe Checkout Session, SSLCommerz init/success/fail/cancel/ipn with validation API)  ← IN PROGRESS
-  - [ ] 12.2 Vite dev middleware so /api works on `npm run dev`
-  - [ ] 12.3 Checkout modal (customer form + choose Stripe / SSLCommerz) replacing alert() in CartDrawer.jsx; payment result banner (?payment=success|fail|cancel) + clear cart
-  - [ ] 12.4 .env.example, README payment section, test with SSLCommerz public sandbox (testbox/qwerty) + Stripe mock
-- [ ] Step 10: Bee upgrades (user request session #23)
+- [x] Step 12: Payments (user request session #31: "complete payment task, SSLCommerz and Stripe, and check it works")
+  - [x] 12.1 Vercel serverless functions in /api (server-side price calc from src/data/content.js, Stripe Checkout Session, SSLCommerz init/success/fail/cancel/ipn with validation API)
+  - [x] 12.2 Vite dev middleware so /api works on `npm run dev`
+  - [x] 12.3 Checkout modal (customer form + choose Stripe / SSLCommerz) replacing alert() in CartDrawer.jsx; payment result banner (?payment=success|fail|cancel) + clear cart
+  - [x] 12.4 .env.example, README payment section, test with SSLCommerz public sandbox (testbox/qwerty) + Stripe mock
+- [x] Step 10: Bee upgrades (user request session #23)
   - [x] 10.1 Guide bee bigger (46px -> 88px -> 120px in session #25; BeeGuide x range w-130)
-  - [ ] 10.2 Hero 3D bee wing flap ← IN PROGRESS (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
-  - [ ] 10.3 Hero bee orbits the jar (elliptical path, passes in front/behind via scale+z-index)
+  - [x] 10.2 Hero 3D bee wing flap (GLB has no wing bones → onBeforeCompile vertex rotation of wing vertices)
+  - [x] 10.3 Hero bee orbits the jar (elliptical path, passes in front/behind via scale+z-index)
   - [x] 10.4 Build + screenshot verify
 - [x] Step 9: Performance pass (user request session #19)
   - [x] 9.1 Remove 3 MB GLB <link rel=preload>; load bee only after window load/idle; DPR cap
@@ -252,6 +252,7 @@ npm run build    # production build
 - User provided REPO_URL + GitHub token in chat (token stored only in ~/.git-credentials).
 
 ## Session History
+- Session #32: resumed at 12.4; payments tested (Stripe mock, SSLCommerz sandbox, browser E2E), README updated. Step 12 done.
 - Session #31: resumed after 11.1. User (chat, Bangla): finish payment with SSLCommerz + Stripe and check it works. Started Step 12.
 - Session #28: resumed at 10.4. User (chat) repeated: guide bee bigger -> 380px; hero bee flap wings + orbit jar -> stronger orbit + flap.
 - Session #27: resumed at 10.4 (session #26 stopped by usage policy during screenshots). User (chat) repeated: guide bee bigger -> 300px; hero bee wing flap + orbit jar -> verify/strengthen.

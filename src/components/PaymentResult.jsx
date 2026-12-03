@@ -26,7 +26,7 @@ export default function PaymentResult() {
         .finally(cleanUrl)
       return
     }
-    if (payment === 'success') ok(`Payment of ৳${q.get('amount') || ''} received via SSLCommerz. Order ref ${q.get('tran') || ''}.`)
+    if (payment === 'success') ok(`Payment of BDT ${q.get('amount') || ''} received via SSLCommerz. Order ref ${q.get('tran') || ''}.`)
     else if (payment === 'cancel') setState({ kind: 'cancel', text: `${method} payment was cancelled. Your cart is still saved.` })
     else setState({ kind: 'fail', text: `${method} payment failed${q.get('reason') ? ` (${q.get('reason')})` : ''}. Your cart is still saved.` })
     cleanUrl()

@@ -55,3 +55,10 @@ $ npm ci && npm run build
 Result: SUCCESS
 $ vite preview + playwright (system chromium) screenshots at 390x844
 Result: SUCCESS - .bee-guide display none, no horizontal overflow
+
+### S32. Session #32 payment tests
+$ npm install && npm run build  -> SUCCESS
+$ STRIPE_SECRET_KEY=sk_test_mock STRIPE_API_BASE=http://127.0.0.1:4010 npx vite --port 5180 (+ /tmp mock Stripe server)
+$ curl POST /api/stripe/create-checkout-session -> SUCCESS url returned; verify -> paid:true; bad product -> 400 "Unknown product or size"
+$ curl POST /api/sslcommerz/init -> SUCCESS sandbox GatewayPageURL (BDT 4920); success with bogus val_id -> redirect payment=fail INVALID_TRANSACTION; fail -> 303
+$ CHROME=$(which chromium) node scripts/paycheck.mjs -> SUCCESS redirected to sandbox.sslcommerz.com, 0 page errors; screenshot output/preview/checkout-form.png

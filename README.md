@@ -59,3 +59,27 @@ npx @gltf-transform/cli optimize "assets/honey_bee (1).glb" public/models/bee.gl
 
 ## Credits
 Photos: Wikimedia Commons (free licenses, listed in `public/images/CREDITS.md`).
+
+## Payments (Stripe + SSLCommerz)
+
+Checkout lives in the cart drawer (`src/components/Checkout.jsx`). Prices are always recomputed
+on the server (`api/_lib/pricing.js`) — the browser only sends product id, size and quantity.
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/stripe/create-checkout-session` | Creates a Stripe-hosted Checkout page (USD) |
+| `GET /api/stripe/verify?session_id=cs_...` | Confirms the payment server-side after redirect |
+| `POST /api/sslcommerz/init` | Creates an SSLCommerz session (bKash, Nagad, Rocket, cards) in BDT |
+| `POST /api/sslcommerz/success · fail · cancel · ipn` | Gateway callbacks; success/IPN are validated with the SSLCommerz validation API |
+
+Setup:
+1. `cp .env.example .env.local` and fill in the values (never commit them).
+2. Stripe: set `STRIPE_SECRET_KEY` (use `sk_test_...` for testing; test card `4242 4242 4242 4242`).
+3. SSLCommerz: leave `SSLCZ_STORE_ID` / `SSLCZ_STORE_PASSWORD` empty to use the public sandbox,
+   or set your own store and `SSLCZ_IS_LIVE=true` for real payments.
+4. `npm run dev` serves `/api/*` through a Vite middleware; on Vercel, the `api/` folder deploys as serverless functions.
+   (Netlify needs an adapter — the functions use plain Node `req`/`res`.)
+
+After payment, the site shows a result banner (`src/components/PaymentResult.jsx`) and clears the cart on success.
+
+E2E check: `npm run dev -- --port 5180` then `CHROME=$(which chromium) node scripts/paycheck.mjs`.

@@ -79,7 +79,7 @@ export default function Checkout({ onBack }) {
       <footer>
         <div className="co-row"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
         <div className="co-row"><span>Shipping</span><span>{shipping ? `$${shipping.toFixed(2)}` : 'Free'}</span></div>
-        <div className="co-row co-row--total"><span>Total</span><b>${total.toFixed(2)}{method === 'sslcommerz' && <small> ≈ ৳{(total * BDT).toLocaleString()}</small>}</b></div>
+        <div className="co-row co-row--total"><span>Total</span><b>${total.toFixed(2)}{method === 'sslcommerz' && <small> ≈ BDT {(total * BDT).toLocaleString()}</small>}</b></div>
         {error && <p className="co-error" role="alert">{error}</p>}
         <button className="btn" style={{ width: '100%' }} disabled={busy}>
           {busy ? <><Loader2 size={18} className="spin" /> Redirecting…</> : <>Pay securely <ArrowRight size={18} /></>}
