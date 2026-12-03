@@ -18,3 +18,4 @@ Thumbs.db
 agent for save/scripts/logs/autopush.log
 agent for save/scripts/logs/autopush.heartbeat
 agent for save/scripts/logs/autopush.tmp
+.data/

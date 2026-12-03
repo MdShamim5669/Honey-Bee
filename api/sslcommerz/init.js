@@ -3,6 +3,7 @@
 import { readBody, sendJson, siteUrl, onlyMethod } from '../_lib/http.js'
 import { priceOrder, cleanCustomer, newTranId, USD_TO_BDT } from '../_lib/pricing.js'
 import { sslConfig } from '../_lib/sslcommerz.js'
+import { createOrder, safe } from '../_lib/orders.js'
 
 export default async function handler(req, res) {
   if (!onlyMethod(req, res, 'POST')) return
@@ -37,6 +38,7 @@ export default async function handler(req, res) {
     if (data.status !== 'SUCCESS' || !data.GatewayPageURL) {
       return sendJson(res, 502, { error: data.failedreason || 'SSLCommerz session failed' })
     }
+    await safe(() => createOrder({ ref: tran, method: 'sslcommerz', order, customer: c, charge: { amount: amountBdt, currency: 'BDT' } }))
     sendJson(res, 200, { url: data.GatewayPageURL, tran_id: tran, amount: amountBdt, currency: 'BDT' })
   } catch (e) {
     sendJson(res, e.status || 400, { error: e.message })

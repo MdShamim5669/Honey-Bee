@@ -3,6 +3,7 @@
 import { readBody, sendJson, siteUrl, onlyMethod } from '../_lib/http.js'
 import { priceOrder, cleanCustomer, newTranId } from '../_lib/pricing.js'
 import { stripe } from '../_lib/stripe.js'
+import { createOrder, safe } from '../_lib/orders.js'
 
 export default async function handler(req, res) {
   if (!onlyMethod(req, res, 'POST')) return
@@ -29,6 +30,7 @@ export default async function handler(req, res) {
         cancel_url: `${site}/?payment=cancel&method=stripe`,
       },
     })
+    await safe(() => createOrder({ ref, method: 'stripe', order, customer, charge: { amount: order.total, currency: 'USD', stripe_session: session.id } }))
     sendJson(res, 200, { url: session.url, id: session.id, total: order.total })
   } catch (e) {
     sendJson(res, e.status || 400, { error: e.message })
