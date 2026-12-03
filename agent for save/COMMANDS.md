@@ -49,3 +49,9 @@ $ CHROME=$(which chromium) node scripts/swcheck.mjs -> DCL 126ms, 5 slides after
 ### Session #28
 $ npm install && npm run build
 Result: SUCCESS — built in 1.2s after guide bee 380px + wider orbit + stronger flap.
+
+### Session #29
+$ npm ci && npm run build
+Result: SUCCESS
+$ vite preview + playwright (system chromium) screenshots at 390x844
+Result: SUCCESS - .bee-guide display none, no horizontal overflow

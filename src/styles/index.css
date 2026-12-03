@@ -472,7 +472,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @media (max-width: 1024px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand, .footer__news { grid-column: 1 / -1; } }
 
 /* ---------- Bee guide & svg bee ---------- */
-.bee-guide { position: fixed; z-index: 95; top: 0; left: 0; width: 380px; pointer-events: none; }
+.bee-guide { position: fixed; z-index: 95; top: 0; left: 0; width: clamp(160px, 22vw, 380px); pointer-events: none; }
+/* Guide bee only flies on desktop (matches GSAP matchMedia in BeeGuide.jsx); on tablets/phones it was a huge static overlay */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) { .bee-guide { display: none !important; } }
 .wing { transform-box: fill-box; transform-origin: 50% 100%; animation: flap .09s ease-in-out infinite alternate; }
 .wing--r { animation-delay: .045s; }
 @keyframes flap { from { transform: scaleY(1) rotate(0deg); } to { transform: scaleY(.35) rotate(-8deg); } }
@@ -488,3 +490,18 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .pollinate__bg img { transform: none; }
 }
 
+/* ---------- Mobile / small-screen polish ---------- */
+html, body { overflow-x: hidden; }
+img, svg, canvas, iframe { max-width: 100%; }
+@media (max-width: 900px) {
+  .hero__art { height: 40vh; min-height: 280px; max-height: 420px; }
+  .hero__bee { width: 44%; }
+}
+@media (max-width: 480px) {
+  .hero { padding-bottom: 4.5rem; }
+  .hero__art { height: 34vh; min-height: 240px; }
+  .hero__bee { width: 40%; }
+  .hero__ctas .btn { flex: 1 1 auto; justify-content: center; }
+  .hex { max-width: 140px; opacity: .6; }
+  .container { width: min(100% - 2rem, var(--max)); }
+}

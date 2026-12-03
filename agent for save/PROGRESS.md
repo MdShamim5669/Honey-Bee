@@ -3,10 +3,10 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS (Step 10 bee upgrades, session #27)
 - Current: Step 10 DONE (10.1-10.4). Build verified in session #28.
-- Last action: Session #28: guide bee 300px -> 380px (BeeGuide x range w-390, y clamped to h-380); hero orbit wider (rx 0.95*jar w, ry 0.28*jar h, speed 0.7 rad/s, scale 0.72-1.0); wing flap amplitude 0.55 -> 0.7.
-- NEXT ACTION: None pending. If user wants more: tune sizes in src/styles/index.css (.bee-guide width) and orbit in src/components/Hero.jsx (rx/ry/th).
+- Last action: Session #29: MOBILE FIX. User screenshot showed the 380px guide bee (.bee-guide) as a huge static overlay on phones (GSAP only animates it >=1024px, but CSS never hid it). Fixed in src/styles/index.css: .bee-guide width clamp(160px,22vw,380px) + display:none at max-width:1023px / hover:none / pointer:coarse. Added 'Mobile / small-screen polish' block at end of index.css (overflow-x hidden, smaller hero art + hero bee 44%/40% on <=900/<=480px, full-width CTAs, smaller hexes). Verified at 390x844: guide hidden, scrollWidth=390. Screenshots: output/preview/mobile-hero.png, mobile-contact.png.
+- NEXT ACTION: None pending. If user reports more mobile issues, edit the 'Mobile / small-screen polish' block at the end of src/styles/index.css.
 - Project runs?: YES — npm run build passes (session #28)
-- Last updated: 2026-12-03 01:30 (Asia/Dhaka) by Session #28
+- Last updated: 2026-12-03 10:20 (Asia/Dhaka) by Session #29
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).
@@ -279,3 +279,4 @@ npm run build    # production build
 ## How to use the result
 - `npm install && npm run dev` (dev) / `npm run build` → dist/ (deploy dist/ to Vercel/Netlify). See README.md.
 - Session #18: final QA done, Overall = DONE.
+- Session #29: user (Bangla) asked: make it responsive, mobile bee too big (screenshot on contact section). Fixed guide bee visibility on mobile + small-screen polish. Build passes.
