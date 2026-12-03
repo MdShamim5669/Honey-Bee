@@ -505,3 +505,8 @@ img, svg, canvas, iframe { max-width: 100%; }
   .hex { max-width: 140px; opacity: .6; }
   .container { width: min(100% - 2rem, var(--max)); }
 }
+
+/* Step 11.1: second hero bee orbiting the jar (slightly smaller). */
+.hero__bee--two { width: 46%; }
+@media (max-width: 900px) { .hero__bee--two { width: 36%; } }
+@media (max-width: 480px) { .hero__bee--two { width: 33%; } }

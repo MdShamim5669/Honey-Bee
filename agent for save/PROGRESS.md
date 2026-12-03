@@ -3,10 +3,10 @@
 ## ⚡ QUICK STATE (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS (Step 10 bee upgrades, session #27)
 - Current: Step 10 DONE (10.1-10.4). Build verified in session #28.
-- Last action: Session #29: MOBILE FIX. User screenshot showed the 380px guide bee (.bee-guide) as a huge static overlay on phones (GSAP only animates it >=1024px, but CSS never hid it). Fixed in src/styles/index.css: .bee-guide width clamp(160px,22vw,380px) + display:none at max-width:1023px / hover:none / pointer:coarse. Added 'Mobile / small-screen polish' block at end of index.css (overflow-x hidden, smaller hero art + hero bee 44%/40% on <=900/<=480px, full-width CTAs, smaller hexes). Verified at 390x844: guide hidden, scrollWidth=390. Screenshots: output/preview/mobile-hero.png, mobile-contact.png.
-- NEXT ACTION: None pending. If user reports more mobile issues, edit the 'Mobile / small-screen polish' block at the end of src/styles/index.css.
+- Last action: Session #30 (step 11.1): user asked (chat, Bangla) for TWO bees orbiting the jar on the hero, never stopping. src/components/Hero.jsx now renders 2 .hero__bee (2nd = .hero__bee--two) with an ORBITS array (half-lap phase offset); loop ignores prefers-reduced-motion; BeeCanvas got `alwaysFly` prop (wings never freeze). CSS for .hero__bee--two at end of src/styles/index.css. npm run build passes.
+- NEXT ACTION: None pending. Tune orbit params in ORBITS array in Hero.jsx if user wants changes.
 - Project runs?: YES — npm run build passes (session #28)
-- Last updated: 2026-12-03 10:20 (Asia/Dhaka) by Session #29
+- Last updated: 2026-12-03 10:20 (Asia/Dhaka) by Session #30
 
 ## Repo layout (IMPORTANT)
 - Website source code = repo ROOT (Vite + React project: src/, public/, package.json).

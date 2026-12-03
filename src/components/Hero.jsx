@@ -26,14 +26,21 @@ export default function Hero({ ready }) {
     return () => ctx.revert()
   }, [ready])
 
-  // Step 10.3: the 3D bee flies an elliptical orbit around the jar. Lower half of the
-  // ellipse = in front of the jar (bigger, z-index above), upper half = behind it.
-  const heading = useRef({ yaw: -0.6 })
+  // Step 10.3 + 11.1: TWO 3D bees fly elliptical orbits around the jar, half a lap apart.
+  // Lower half of the ellipse = in front of the jar (bigger, z-index above), upper half = behind.
+  // User request (2026-12-03): the bees must never stop, so the loop ignores
+  // prefers-reduced-motion and is time-based (it only skips frames while off-screen).
+  const headings = [useRef({ yaw: -0.6 }), useRef({ yaw: 0.6 })]
   useEffect(() => {
     const art = root.current.querySelector('.hero__art')
-    const jar = art.querySelector('.hero__jar'), bee = art.querySelector('.hero__bee')
-    const orbit = bee.querySelector('.hero__bee-orbit')
-    if (reducedMotion()) { gsap.set(bee, { left: '50%', top: '-6%' }); return }
+    const jar = art.querySelector('.hero__jar')
+    const ORBITS = [
+      { phase: Math.PI * 0.75, speed: 0.7, rx: 0.95, ry: 0.28, cyk: 0.42, bob: 1.7 },
+      { phase: Math.PI * 1.75, speed: 0.7, rx: 1.1, ry: 0.22, cyk: 0.3, bob: 2.1 },
+    ]
+    const bees = [...art.querySelectorAll('.hero__bee')].map((bee, i) => ({
+      bee, orbit: bee.querySelector('.hero__bee-orbit'), o: ORBITS[i % ORBITS.length], h: headings[i % headings.length],
+    }))
     let visible = true, raf
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(art)
     const t0 = performance.now()
@@ -41,19 +48,21 @@ export default function Hero({ ready }) {
       raf = requestAnimationFrame(tick)
       if (!visible) return
       const t = (performance.now() - t0) / 1000
-      const th = t * 0.7 + Math.PI * 0.75
       const a = art.getBoundingClientRect(), j = jar.getBoundingClientRect()
-      const bw = bee.offsetWidth
-      const cx = j.left - a.left + j.width / 2, cy = j.top - a.top + j.height * 0.42
-      const rx = j.width * 0.95, ry = j.height * 0.28
-      const front = Math.sin(th)
-      const sc = 0.72 + 0.28 * front
-      const x = cx + rx * Math.cos(th) - bw / 2
-      const y = cy + ry * front - bw / 2 + Math.sin(t * 1.7) * bw * 0.05
-      orbit.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`
-      bee.style.zIndex = front > 0 ? 3 : 1
-      // Heading: direction of travel on the ellipse (x = -sin, depth = cos).
-      heading.current.yaw = Math.atan2(-Math.sin(th), Math.cos(th) * 0.7)
+      for (const { bee, orbit, o, h } of bees) {
+        const th = t * o.speed + o.phase
+        const bw = bee.offsetWidth
+        const cx = j.left - a.left + j.width / 2, cy = j.top - a.top + j.height * o.cyk
+        const rx = j.width * o.rx, ry = j.height * o.ry
+        const front = Math.sin(th)
+        const sc = 0.72 + 0.28 * front
+        const x = cx + rx * Math.cos(th) - bw / 2
+        const y = cy + ry * front - bw / 2 + Math.sin(t * o.bob) * bw * 0.05
+        orbit.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`
+        bee.style.zIndex = front > 0 ? 3 : 1
+        // Heading: direction of travel on the ellipse (x = -sin, depth = cos).
+        h.current.yaw = Math.atan2(-Math.sin(th), Math.cos(th) * 0.7)
+      }
     }
     tick()
     return () => { cancelAnimationFrame(raf); io.disconnect() }
@@ -119,7 +128,8 @@ export default function Hero({ ready }) {
           <div className="hero__glow" data-depth="0.2" />
           <div className="hero__jar" data-depth="0.6"><Jar /></div>
           <div className="hero__dipper" data-depth="0.9"><Dipper /></div>
-          <div className="hero__bee" data-depth="1.4"><div className="hero__bee-orbit"><BeeCanvas heading={heading} /></div></div>
+          <div className="hero__bee" data-depth="1.4"><div className="hero__bee-orbit"><BeeCanvas heading={headings[0]} alwaysFly /></div></div>
+          <div className="hero__bee hero__bee--two" data-depth="1.2"><div className="hero__bee-orbit"><BeeCanvas heading={headings[1]} alwaysFly /></div></div>
         </div>
       </div>
 

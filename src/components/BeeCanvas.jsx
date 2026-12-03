@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '../utils/anim'
 import { Bee } from './Decor'
 
-export default function BeeCanvas({ className = '', heading }) {
+export default function BeeCanvas({ className = '', heading, alwaysFly = false }) {
   const host = useRef(null)
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -94,7 +94,7 @@ export default function BeeCanvas({ className = '', heading }) {
         // Only render while visible (saves battery / keeps 60fps elsewhere).
         let visible = true
         const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(el)
-        const still = reducedMotion()
+        const still = alwaysFly ? false : reducedMotion()
         const t0 = performance.now()
         let raf
         const tick = () => {
